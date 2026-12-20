@@ -1,0 +1,3494 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>E-Arsip & Galeri Dokumentasi — SMA Negeri 2 Kampar</title>
+<style>
+  :root {
+    --emerald-50: #ecfdf5;
+    --emerald-100: #d1fae5;
+    --emerald-300: #6ee7b7;
+    --emerald-400: #34d399;
+    --emerald-500: #10b981;
+    --emerald-600: #059669;
+    --emerald-700: #047857;
+    --emerald-800: #065f46;
+    --emerald-900: #064e3b;
+    --amber-400: #fbbf24;
+    --amber-500: #f59e0b;
+    --rose-400: #fb7185;
+    --rose-500: #f43f5e;
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+
+    /* Default Dark Mode (Selaras Portal Digital TU) */
+    --bg: #07110e;
+    --bg-elev: #0c1c17;
+    --bg-card: #10241d;
+    --bg-card-hover: #142f26;
+    --bg-input: #0a1713;
+    --border: rgba(52, 211, 153, 0.16);
+    --border-strong: rgba(52, 211, 153, 0.34);
+    --text: #ecfdf5;
+    --text-muted: #9cb8ac;
+    --text-dim: #6f8f82;
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    --glass: rgba(12, 28, 23, 0.84);
+    --chip-bg: rgba(16, 185, 129, 0.14);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f6f3;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f5fbf8;
+    --bg-input: #f4f8f6;
+    --border: rgba(6, 95, 70, 0.14);
+    --border-strong: rgba(5, 150, 105, 0.4);
+    --text: #0b241b;
+    --text-muted: #3f6053;
+    --text-dim: #6c877c;
+    --shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+    --glass: rgba(255, 255, 255, 0.9);
+    --chip-bg: rgba(16, 185, 129, 0.11);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  button { cursor: pointer; border: none; background: none; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  a { color: var(--emerald-400); text-decoration: none; }
+
+  .hidden { display: none !important; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* === BUTTONS === */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.87rem;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--chip-bg);
+    color: var(--emerald-300);
+    border-color: var(--border-strong);
+  }
+  [data-theme="light"] .btn-secondary { color: var(--emerald-800); }
+  .btn-secondary:hover:not(:disabled) { background: rgba(16, 185, 129, 0.22); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--border-strong); background: var(--chip-bg); }
+  .btn-amber {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--amber-400);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  [data-theme="light"] .btn-amber { color: #b45309; }
+  .btn-amber:hover:not(:disabled) { background: rgba(245, 158, 11, 0.26); }
+  .btn-danger {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--rose-400);
+    border-color: rgba(244, 63, 94, 0.35);
+  }
+  [data-theme="light"] .btn-danger { color: #be123c; }
+  .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.25); }
+  .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+  .btn-icon { padding: 8px; width: 36px; height: 36px; border-radius: 10px; }
+
+  /* === INPUTS === */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+  .input, .select, .textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--emerald-500);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  }
+  .textarea { resize: vertical; min-height: 76px; }
+  .checkbox-row {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.86rem; color: var(--text-muted); cursor: pointer; user-select: none;
+  }
+  .checkbox-row input { width: 16px; height: 16px; accent-color: var(--emerald-500); cursor: pointer; }
+
+  /* === LOGIN SCREEN === */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.16), transparent 42%),
+      var(--bg);
+  }
+  .login-card {
+    width: 100%;
+    max-width: 410px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 34px 28px 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+  }
+  .login-logo-wrap {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.35));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .login-logo-wrap img { width: 64px; height: 64px; object-fit: contain; }
+  .login-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; }
+  .login-school { font-size: 0.9rem; color: var(--emerald-400); font-weight: 600; margin-top: 2px; }
+  [data-theme="light"] .login-school { color: var(--emerald-700); }
+  .login-meta { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
+  .login-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px auto 20px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    font-size: 0.74rem;
+    color: var(--emerald-300);
+    font-weight: 600;
+  }
+  [data-theme="light"] .login-badge { color: var(--emerald-800); }
+  .pin-input-wrap { position: relative; margin-bottom: 14px; }
+  .pin-input-wrap input {
+    text-align: center;
+    font-size: 1.25rem;
+    letter-spacing: 0.25em;
+    padding: 13px 44px;
+    font-weight: 700;
+  }
+  .pin-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .pin-toggle:hover { color: var(--text); }
+  .login-error {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: var(--rose-400);
+    font-size: 0.83rem;
+    text-align: left;
+  }
+  [data-theme="light"] .login-error { color: #be123c; }
+  .login-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+  }
+  .setup-banner {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: var(--amber-400);
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  [data-theme="light"] .setup-banner { color: #92400e; }
+
+  /* === TOPBAR === */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.35));
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .brand-logo img { width: 32px; height: 32px; object-fit: contain; }
+  .brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+  .brand-text p { font-size: 0.74rem; color: var(--text-muted); line-height: 1.2; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+  }
+  .role-badge {
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--emerald-300);
+  }
+  [data-theme="light"] .role-badge { color: var(--emerald-800); }
+  .role-badge.ADMIN { background: rgba(245, 158, 11, 0.2); color: var(--amber-400); }
+  [data-theme="light"] .role-badge.ADMIN { color: #b45309; }
+  .role-badge.VIEWER { background: rgba(14, 165, 233, 0.18); color: var(--sky-400); }
+  [data-theme="light"] .role-badge.VIEWER { color: #0369a1; }
+
+  /* === MAIN CONTAINER === */
+  .container { max-width: 1420px; margin: 0 auto; padding: 20px 18px 60px; }
+
+  /* === STATS GRID === */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+  .stat-value { font-size: 1.55rem; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+  .stat-sub { font-size: 0.71rem; color: var(--text-dim); margin-top: 1px; }
+  .stat-icon {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: var(--chip-bg);
+    color: var(--emerald-400);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon.amber { background: rgba(245, 158, 11, 0.15); color: var(--amber-400); }
+  .stat-icon.sky { background: rgba(14, 165, 233, 0.15); color: var(--sky-400); }
+
+  /* === TABS === */
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--chip-bg); }
+  .tab-btn.active {
+    background: var(--emerald-800);
+    color: #fff;
+    border-color: var(--emerald-600);
+  }
+  [data-theme="light"] .tab-btn.active { background: var(--emerald-700); color: #fff; }
+
+  /* === FILTER BAR === */
+  .filter-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(210px, 1.8fr) repeat(4, minmax(125px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .filter-subrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .filter-checks { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  @media (max-width: 960px) {
+    .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-grid .search-span { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .filter-grid { grid-template-columns: 1fr; }
+    .user-pill .user-name-txt { display: none; }
+    .topbar-inner { padding: 10px 12px; }
+    .container { padding: 14px 12px 60px; }
+  }
+
+  /* === ALBUM GRID === */
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 16px;
+  }
+  .album-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+  }
+  .album-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  .album-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #0b1f18, #071410);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  [data-theme="light"] .album-cover { background: linear-gradient(135deg, #dfede6, #cbe3d7); }
+  .album-cover img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .album-card:hover .album-cover img { transform: scale(1.04); }
+  .cover-placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--text-dim); font-size: 0.76rem;
+  }
+  .cover-badges {
+    position: absolute;
+    top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+    pointer-events: none;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px;
+    font-size: 0.7rem; font-weight: 700;
+    background: rgba(6, 20, 16, 0.78);
+    color: #ecfdf5;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+  }
+  .pill.yt { background: rgba(220, 38, 38, 0.88); border-color: rgba(255,255,255,0.2); }
+  .pill.web { background: rgba(14, 165, 233, 0.88); border-color: rgba(255,255,255,0.2); }
+  .pill.star { background: rgba(217, 119, 6, 0.9); border-color: rgba(255,255,255,0.2); }
+  .cover-count {
+    position: absolute; bottom: 8px; right: 8px;
+    padding: 3px 9px; border-radius: 8px;
+    background: rgba(6, 20, 16, 0.82); color: #fff;
+    font-size: 0.73rem; font-weight: 700;
+    backdrop-filter: blur(6px);
+  }
+  .album-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .album-title {
+    font-size: 0.96rem; font-weight: 700; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .album-meta { font-size: 0.77rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+  .album-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+  .tag-chip {
+    font-size: 0.69rem; padding: 2px 7px; border-radius: 6px;
+    background: var(--chip-bg); color: var(--text-muted); border: 1px solid var(--border);
+  }
+
+  /* === PHOTO GRID === */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+  }
+  .photo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .photo-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .photo-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #0a1713;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  [data-theme="light"] .photo-thumb { background: #e1eee7; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb .shimmer {
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, rgba(16,185,129,0.06), rgba(52,211,153,0.14), rgba(16,185,129,0.06));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .photo-flags {
+    position: absolute; top: 6px; left: 6px; display: flex; gap: 4px; pointer-events: none;
+  }
+  .photo-orient {
+    position: absolute; bottom: 6px; right: 6px;
+    font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+    background: rgba(6, 20, 16, 0.78); color: #d1fae5;
+  }
+  .photo-foot { padding: 8px 9px; display: flex; flex-direction: column; gap: 5px; }
+  .photo-name {
+    font-size: 0.73rem; color: var(--text-muted); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-caption {
+    font-size: 0.74rem; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-actions { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .mini-btn {
+    padding: 4px 7px; border-radius: 6px; font-size: 0.73rem; font-weight: 600;
+    color: var(--text-muted); background: var(--bg-input); border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .mini-btn.on-star { background: rgba(245, 158, 11, 0.18); color: var(--amber-400); border-color: rgba(245, 158, 11, 0.4); }
+  .mini-btn.on-web { background: rgba(14, 165, 233, 0.18); color: var(--sky-400); border-color: rgba(14, 165, 233, 0.4); }
+  .mini-btn.del:hover { color: var(--rose-400); border-color: rgba(244, 63, 94, 0.4); }
+
+  /* === PAGINATION & EMPTY === */
+  .pagination {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 22px; flex-wrap: wrap;
+  }
+  .empty-state {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1.02rem; }
+
+  /* === MODALS === */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 10, 8, 0.76);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal.wide { max-width: 1120px; }
+  .modal.narrow { max-width: 460px; }
+  .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--bg-card);
+  }
+  .modal-header h2 { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+  .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+  .modal-footer {
+    padding: 13px 20px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: flex-end; gap: 9px; flex-wrap: wrap;
+    background: var(--bg-card);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  /* === UPLOAD DROPZONE === */
+  .dropzone {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 26px 16px;
+    text-align: center;
+    background: var(--bg-input);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 12px;
+  }
+  .dropzone:hover, .dropzone.drag { background: var(--chip-bg); border-color: var(--emerald-400); }
+  .upload-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .upload-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.72rem;
+  }
+  .upload-item img { width: 100%; height: 95px; object-fit: cover; display: block; }
+  .upload-item-info { padding: 6px 7px; display: flex; flex-direction: column; gap: 2px; }
+  .progress-wrap {
+    margin-top: 14px;
+    background: var(--bg-input);
+    border-radius: 99px;
+    height: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald-600), var(--emerald-400));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* === ALBUM DETAIL HEADER === */
+  .album-detail-head {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .album-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* === TABLES (ADMIN) === */
+  .admin-subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { background: var(--bg-input); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  tr:last-child td { border-bottom: none; }
+
+  /* === LIGHTBOX === */
+  #lightboxModal {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(2, 8, 6, 0.94);
+    display: flex; flex-direction: column;
+  }
+  .lb-top {
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #ecfdf5;
+  }
+  .lb-stage {
+    flex: 1; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 56px;
+    overflow: hidden;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: calc(100vh - 180px);
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 99px;
+    background: rgba(16, 36, 29, 0.78); color: #fff;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .lb-nav:hover { background: var(--emerald-700); }
+  .lb-nav.prev { left: 10px; }
+  .lb-nav.next { right: 10px; }
+  .lb-bottom {
+    padding: 12px 18px;
+    background: rgba(7, 17, 14, 0.92);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    color: #ecfdf5;
+  }
+
+  /* === CINEMA & KIOSK SLIDESHOW === */
+  #slideshowOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: #030907;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .ss-backdrop {
+    position: absolute; inset: -30px;
+    background-size: cover; background-position: center;
+    filter: blur(28px) brightness(0.32) saturate(1.1);
+    transform: scale(1.1);
+    transition: background-image 0.9s ease;
+  }
+  .ss-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.1s ease-in-out;
+    will-change: transform, opacity;
+  }
+  .ss-layer.active { opacity: 1; }
+  .ss-layer.ken-burns.active {
+    animation: kenBurns 12s ease-in-out forwards;
+  }
+  @keyframes kenBurns {
+    0% { transform: scale(1.0) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-0.8%, -0.6%); }
+  }
+  .ss-top-bar, .ss-caption-bar {
+    position: absolute; left: 0; right: 0;
+    padding: 18px 26px;
+    transition: opacity 0.45s ease;
+    z-index: 10;
+  }
+  .ss-top-bar {
+    top: 0;
+    background: linear-gradient(180deg, rgba(2, 10, 8, 0.86), transparent);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    color: #ecfdf5;
+  }
+  .ss-caption-bar {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(2, 10, 8, 0.94) 15%, rgba(2, 10, 8, 0.55) 68%, transparent);
+    color: #ecfdf5;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .ss-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; }
+  .ss-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ss-ctrl-btn {
+    padding: 7px 11px; border-radius: 9px;
+    background: rgba(16, 36, 29, 0.78);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #ecfdf5; font-size: 0.8rem; font-weight: 600;
+    backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ss-ctrl-btn:hover { background: rgba(5, 150, 105, 0.82); }
+  .ss-info-title { font-size: 1.45rem; font-weight: 800; line-height: 1.25; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+  .ss-info-meta { font-size: 0.88rem; color: #a7f3d0; margin-top: 4px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ss-info-caption { font-size: 0.94rem; color: #e2e8f0; margin-top: 5px; max-width: 780px; }
+  .ss-counter {
+    font-size: 0.95rem; font-weight: 800; padding: 6px 13px; border-radius: 99px;
+    background: rgba(6, 78, 59, 0.78); border: 1px solid rgba(52, 211, 153, 0.4);
+  }
+  .ss-ui-hidden { opacity: 0 !important; pointer-events: none !important; }
+  .ss-progress-line {
+    position: absolute; bottom: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--emerald-500), var(--emerald-300));
+    width: 0%; z-index: 20;
+  }
+  .ss-kiosk-unlock {
+    position: fixed; top: 16px; right: 16px; z-index: 9100;
+    padding: 8px 13px; border-radius: 99px;
+    background: rgba(6, 20, 16, 0.65);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #d1fae5; font-size: 0.78rem; font-weight: 700;
+    backdrop-filter: blur(8px);
+    opacity: 0.22; transition: opacity 0.25s;
+  }
+  .ss-kiosk-unlock:hover { opacity: 1; background: rgba(6, 78, 59, 0.92); }
+  .ss-loading-pill {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 12px 20px; border-radius: 99px;
+    background: rgba(6, 20, 16, 0.86); border: 1px solid var(--border-strong);
+    color: #d1fae5; font-weight: 600; z-index: 15;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* === SPINNER & TOAST === */
+  .spinner {
+    width: 18px; height: 18px; border-radius: 99px;
+    border: 2.5px solid rgba(52, 211, 153, 0.25);
+    border-top-color: var(--emerald-400);
+    animation: spin 0.75s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #toastWrap {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 8px;
+    max-width: min(360px, calc(100vw - 32px));
+  }
+  .toast {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--emerald-500);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 11px;
+    box-shadow: var(--shadow);
+    font-size: 0.84rem;
+    font-weight: 600;
+    animation: slideIn 0.2s ease;
+  }
+  .toast.error { border-left-color: var(--rose-500); }
+  .toast.warn { border-left-color: var(--amber-500); }
+  @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .yt-frame-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 12px; overflow: hidden; background: #000;
+  }
+  .yt-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+  .info-note {
+    padding: 10px 13px; border-radius: 10px;
+    background: var(--chip-bg); border: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--text-muted); line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo-wrap" id="loginLogoBox">
+      <img src="./logo.png" alt="Logo SMA Negeri 2 Kampar" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <svg style="display:none;width:44px;height:44px;color:#34d399" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/>
+        <circle cx="12" cy="11" r="2.8"/>
+        <path d="M9.5 16h5"/>
+      </svg>
+    </div>
+    <div class="login-title">E-Arsip &amp; Galeri Dokumentasi</div>
+    <div class="login-school">SMA Negeri 2 Kampar</div>
+    <div class="login-meta">Jl. Rumbio - Kebun Durian Km. 01 • NPSN 10400348</div>
+
+    <div class="login-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Akses Terbatas Petugas • Proxy Privat
+    </div>
+
+    <div id="setupBanner" class="setup-banner hidden">
+      URL Server Backend belum diatur. Klik <b>Atur Server</b> di bawah untuk menempelkan alamat Web App Google Apps Script (<code>/exec</code>).
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="pin-input-wrap">
+        <input id="pinInput" class="input" type="password" inputmode="text" placeholder="Masukkan PIN Akses" required autocomplete="new-password">
+        <button type="button" class="pin-toggle" id="togglePinVis" title="Lihat/Sembunyikan PIN" aria-label="Lihat atau sembunyikan PIN">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button type="submit" id="btnLogin" class="btn btn-primary" style="width:100%;padding:12px;">
+        Masuk ke E-Arsip
+      </button>
+    </form>
+
+    <div id="loginError" class="login-error hidden"></div>
+
+    <div class="login-footer">
+      <button type="button" id="btnOpenServerCfg" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Atur Server
+      </button>
+      <button type="button" class="btn-theme-toggle" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-lbl">Terang</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="./logo.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <svg style="display:none;width:24px;height:24px;color:#34d399" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><circle cx="12" cy="11" r="2.6"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>E-Arsip &amp; Galeri Dokumentasi</h1>
+          <p>SMA Negeri 2 Kampar &bull; Brankas Foto Privat</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-amber btn-sm" id="btnLaunchSlideshowTop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Putar Slideshow
+        </button>
+        <button class="btn btn-primary btn-sm" id="btnOpenUploadTop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Foto
+        </button>
+        <button class="btn btn-ghost btn-icon" id="btnRefresh" title="Muat ulang indeks terbaru">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-icon btn-theme-toggle" title="Ganti tema Gelap/Terang">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="user-pill">
+          <span class="user-name-txt" id="navUserName">-</span>
+          <span class="role-badge" id="navUserRole">-</span>
+        </div>
+        <button class="btn btn-danger btn-sm" id="btnLogout" title="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats Bar -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Total Album Kegiatan</div>
+          <div class="stat-value" id="statAlbums">0</div>
+          <div class="stat-sub">Tersusun per tahun &amp; kategori</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Total Foto Tersimpan</div>
+          <div class="stat-value" id="statPhotos">0</div>
+          <div class="stat-sub" id="statStorage">Estimasi 0 MB terpakai</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Sorotan Slideshow</div>
+          <div class="stat-value" id="statSorotan">0</div>
+          <div class="stat-sub">Ditandai ★ siap tampil TV</div>
+        </div>
+        <div class="stat-icon amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Siap Web Sekolah</div>
+          <div class="stat-value" id="statSiapWeb">0</div>
+          <div class="stat-sub">Pilihan layak publikasi</div>
+        </div>
+        <div class="stat-icon sky">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <div class="tab-group">
+        <button class="tab-btn active" data-tab="albums">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Album Kegiatan
+        </button>
+        <button class="tab-btn" data-tab="photos">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Jelajahi Foto
+        </button>
+        <button class="tab-btn hidden" data-tab="admin" id="tabBtnAdmin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Panel Admin
+        </button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-dim)" id="proxyStatusInfo">
+        Terhubung ke Proxy Privat Drive (tanpa link publik)
+      </div>
+    </div>
+
+    <!-- Filter Panel (for Albums & Photos tabs) -->
+    <section class="filter-panel" id="filterPanel">
+      <div class="filter-grid">
+        <div class="field search-span">
+          <label for="fKeyword">Cari Judul, Tag, Lokasi, Keterangan, Petugas</label>
+          <input id="fKeyword" class="input" type="search" placeholder="Contoh: Pramuka, upacara, lapangan, akreditasi...">
+        </div>
+        <div class="field">
+          <label for="fTP">Tahun Pelajaran</label>
+          <select id="fTP" class="select"><option value="">Semua Tahun</option></select>
+        </div>
+        <div class="field">
+          <label for="fKategori">Kategori</label>
+          <select id="fKategori" class="select"><option value="">Semua Kategori</option></select>
+        </div>
+        <div class="field">
+          <label for="fOrientasi">Orientasi Foto</label>
+          <select id="fOrientasi" class="select">
+            <option value="">Semua Orientasi</option>
+            <option value="Landscape">Landscape (Horizontal)</option>
+            <option value="Portrait">Portrait (Vertikal)</option>
+            <option value="Persegi">Persegi (1:1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fDateFrom">Dari Tanggal</label>
+          <input id="fDateFrom" class="input" type="date">
+        </div>
+      </div>
+
+      <div class="filter-subrow">
+        <div class="filter-checks">
+          <div class="field" style="flex-direction:row;align-items:center;gap:6px;">
+            <label for="fDateTo" style="white-space:nowrap">s/d</label>
+            <input id="fDateTo" class="input" type="date" style="padding:5px 9px;width:auto;">
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="fSorotan">
+            <span>Hanya Sorotan ★</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="fSiapWeb">
+            <span>Hanya Siap Web</span>
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="filterSummary" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;"></span>
+          <button class="btn btn-ghost btn-sm" id="btnResetFilter">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Albums -->
+    <section id="viewAlbums">
+      <div id="albumGrid" class="album-grid"></div>
+      <div id="albumPager" class="pagination"></div>
+    </section>
+
+    <!-- View: All Photos Explorer -->
+    <section id="viewPhotos" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+        <div style="font-size:0.84rem;color:var(--text-muted);">
+          Cocok untuk mencari foto <b>Landscape</b> (PPT/banner), <b>Siap Web</b> (Humas), atau <b>Sorotan ★</b> lintas semua tahun.
+        </div>
+        <button class="btn btn-amber btn-sm" id="btnSlideshowFromPhotos">
+          Putar Slideshow Hasil Filter Ini
+        </button>
+      </div>
+      <div id="explorerPhotoGrid" class="photo-grid"></div>
+      <div id="photoPager" class="pagination"></div>
+    </section>
+
+    <!-- View: Admin Panel -->
+    <section id="viewAdmin" class="hidden">
+      <div class="admin-subtabs">
+        <button class="tab-btn active" data-admintab="users">Kelola Petugas &amp; PIN</button>
+        <button class="tab-btn" data-admintab="trash">Sampah Arsip</button>
+        <button class="tab-btn" data-admintab="logs">Log Aktivitas</button>
+        <button class="tab-btn" data-admintab="export">Ekspor Rekap</button>
+      </div>
+
+      <!-- Admin: Users -->
+      <div id="adminUsersPane">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+          <p style="font-size:0.84rem;color:var(--text-muted);">PIN disimpan dalam bentuk <b>hash SHA-256 bergaram</b>. Setiap akun aktif wajib memiliki PIN berbeda.</p>
+          <button class="btn btn-primary btn-sm" id="btnAddUser">+ Tambah Petugas</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama Petugas</th><th>Jabatan</th><th>Role</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Trash -->
+      <div id="adminTrashPane" class="hidden">
+        <div class="info-note" style="margin-bottom:14px;">
+          Item di sini merupakan arsip hasil hapus sementara (<i>soft delete</i>) yang berada di subfolder <span class="mono">_Sampah_Arsip</span>. Anda dapat memulihkannya ke folder asal atau membuangnya permanen ke Sampah Drive.
+        </div>
+        <h3 style="font-size:0.95rem;margin-bottom:8px;">Album di Sampah</h3>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Judul Album</th><th>Kategori</th><th>Pembuat</th><th>Aksi</th></tr></thead>
+            <tbody id="trashAlbumsBody"></tbody>
+          </table>
+        </div>
+        <h3 style="font-size:0.95rem;margin-bottom:8px;">Foto Satuan di Sampah</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama File</th><th>Ukuran</th><th>Pengupload</th><th>Aksi</th></tr></thead>
+            <tbody id="trashFotosBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Logs -->
+      <div id="adminLogsPane" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+          <input id="logSearch" class="input" style="max-width:320px;" type="search" placeholder="Filter log (nama, aksi, detail)...">
+          <button class="btn btn-ghost btn-sm" id="btnReloadLogs">Muat Ulang Log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Waktu (WIB)</th><th>Petugas</th><th>Aksi</th><th>Detail</th></tr></thead>
+            <tbody id="adminLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Export -->
+      <div id="adminExportPane" class="hidden">
+        <div class="form-grid">
+          <div class="stat-card" style="flex-direction:column;align-items:flex-start;gap:10px;">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">Ekspor Indeks Album (.CSV untuk Excel)</div>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Berisi daftar lengkap seluruh album kegiatan, tanggal, tahun pelajaran, kategori, lokasi, tag, jumlah foto, tautan YouTube, dan status Siap Web. Format UTF-8 BOM terbuka rapi di Microsoft Excel.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnExportAlbumsCsv">Unduh Rekap Album (.CSV)</button>
+          </div>
+          <div class="stat-card" style="flex-direction:column;align-items:flex-start;gap:10px;">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">Ekspor Indeks Foto (.CSV untuk Excel)</div>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Berisi daftar seluruh foto rapi, nama file, orientasi, ukuran KB, keterangan, status Sorotan Slideshow, status Siap Web, dan nama pengupload.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnExportPhotosCsv">Unduh Rekap Foto (.CSV)</button>
+          </div>
+          <div class="stat-card full" style="flex-direction:column;align-items:flex-start;gap:10px;grid-column:1 / -1;">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">Cadangan Indeks Lengkap (.JSON)</div>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Arsip struktur indeks digital lengkap (tanpa file foto/Drive ID) untuk simpanan cadangan lokal komputer Tata Usaha per semester.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btnExportJson">Unduh Cadangan Indeks (.JSON)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ========== MODAL: ALBUM DETAIL ========== -->
+<div id="albumDetailModal" class="modal-backdrop hidden">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div>
+        <h2 id="adTitle">Detail Album</h2>
+        <div id="adSub" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></div>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-close="albumDetailModal" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="album-detail-head">
+        <div id="adMetaLine" style="font-size:0.84rem;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:10px;"></div>
+        <div id="adDesc" style="font-size:0.88rem;color:var(--text);"></div>
+        <div id="adTags" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div class="album-detail-actions">
+          <button class="btn btn-amber btn-sm" id="adBtnSlideshow">▶ Slideshow Album</button>
+          <button class="btn btn-danger btn-sm hidden" id="adBtnYoutube" style="background:rgba(220,38,38,0.2);color:#fca5a5;border-color:rgba(220,38,38,0.45);">▶ Putar Video YouTube</button>
+          <button class="btn btn-primary btn-sm" id="adBtnAddPhotos">+ Tambah Foto</button>
+          <button class="btn btn-secondary btn-sm" id="adBtnEdit">Edit Album</button>
+          <button class="btn btn-ghost btn-sm" id="adBtnDownloadAll">Unduh Semua</button>
+          <button class="btn btn-danger btn-sm" id="adBtnDelete">Hapus ke Sampah</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+        <div style="font-weight:700;font-size:0.9rem;">Foto dalam Album (<span id="adPhotoCount">0</span>)</div>
+        <select id="adOrientFilter" class="select" style="width:auto;padding:6px 10px;font-size:0.8rem;">
+          <option value="">Semua Orientasi</option>
+          <option value="Landscape">Landscape</option>
+          <option value="Portrait">Portrait</option>
+          <option value="Persegi">Persegi</option>
+        </select>
+      </div>
+
+      <div id="adPhotoGrid" class="photo-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: UPLOAD & BUAT ALBUM ========== -->
+<div id="uploadModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Upload Dokumentasi (Kompresi Otomatis)</h2>
+      <button class="btn btn-ghost btn-icon" data-close="uploadModal" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" class="tab-btn active" id="upModeNew">Buat Album Baru</button>
+        <button type="button" class="tab-btn" id="upModeExist">Tambah ke Album Ada</button>
+      </div>
+
+      <div id="upNewFields" class="form-grid">
+        <div class="field full">
+          <label for="upJudul">Judul Kegiatan *</label>
+          <input id="upJudul" class="input" type="text" placeholder="Contoh: Upacara Hari Guru Nasional 2026">
+        </div>
+        <div class="field">
+          <label for="upTanggal">Tanggal Kegiatan *</label>
+          <input id="upTanggal" class="input" type="date">
+        </div>
+        <div class="field">
+          <label for="upKategori">Kategori *</label>
+          <select id="upKategori" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="upLokasi">Lokasi</label>
+          <input id="upLokasi" class="input" type="text" placeholder="Lapangan Upacara / Aula">
+        </div>
+        <div class="field">
+          <label for="upTag">Tag Pencarian (pisah koma)</label>
+          <input id="upTag" class="input" type="text" placeholder="guru, upacara, nov2026">
+        </div>
+        <div class="field full">
+          <label for="upYoutube">Link Video YouTube Unlisted (opsional, hemat kuota Drive)</label>
+          <input id="upYoutube" class="input" type="url" placeholder="https://youtu.be/...">
+        </div>
+        <div class="field full">
+          <label for="upDeskripsi">Deskripsi Singkat</label>
+          <textarea id="upDeskripsi" class="textarea" placeholder="Ringkasan kegiatan untuk keterangan slideshow & laporan..."></textarea>
+        </div>
+        <div class="field full">
+          <label class="checkbox-row">
+            <input type="checkbox" id="upAlbumSiapWeb">
+            <span>Tandai Album ini layak publikasi (<b>Siap Web</b>)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="upExistFields" class="hidden">
+        <div class="field">
+          <label for="upSelectAlbum">Pilih Album Tujuan *</label>
+          <select id="upSelectAlbum" class="select"></select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="upBatchSorotan">
+          <span>Jadikan <b>Sorotan Slideshow ★</b></span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="upBatchSiapWeb">
+          <span>Tandai foto <b>Siap Web</b></span>
+        </label>
+      </div>
+
+      <div class="dropzone" id="uploadDropzone">
+        <input type="file" id="uploadFileInput" multiple accept="image/*" class="hidden">
+        <svg width="32" height="32" style="color:var(--emerald-400);margin-bottom:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div style="font-weight:700;">Klik atau seret 1–30 foto ke sini</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">Otomatis dikompres di HP/laptop Anda (Full ±200 KB + Thumbnail ±40 KB) &amp; dinamai ulang rapi.</div>
+      </div>
+
+      <div id="uploadCompressStats" class="info-note hidden" style="margin-top:10px;"></div>
+      <div id="uploadProgressWrap" class="hidden">
+        <div class="progress-wrap"><div class="progress-bar" id="uploadProgressBar"></div></div>
+        <div id="uploadProgressText" style="font-size:0.8rem;color:var(--text-muted);margin-top:5px;"></div>
+      </div>
+      <div id="uploadQueueList" class="upload-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btnClearUploadQueue">Kosongkan Pilihan</button>
+      <button class="btn btn-ghost" data-close="uploadModal">Tutup</button>
+      <button class="btn btn-primary" id="btnStartUpload">Mulai Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: EDIT ALBUM ========== -->
+<div id="editAlbumModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Edit Informasi Album</h2>
+      <button class="btn btn-ghost btn-icon" data-close="editAlbumModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="eaJudul">Judul Kegiatan *</label>
+          <input id="eaJudul" class="input" type="text">
+        </div>
+        <div class="field">
+          <label for="eaTanggal">Tanggal</label>
+          <input id="eaTanggal" class="input" type="date">
+        </div>
+        <div class="field">
+          <label for="eaKategori">Kategori</label>
+          <select id="eaKategori" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="eaLokasi">Lokasi</label>
+          <input id="eaLokasi" class="input" type="text">
+        </div>
+        <div class="field">
+          <label for="eaTag">Tag (pisah koma)</label>
+          <input id="eaTag" class="input" type="text">
+        </div>
+        <div class="field full">
+          <label for="eaYoutube">Link Video YouTube Unlisted</label>
+          <input id="eaYoutube" class="input" type="url" placeholder="https://youtu.be/...">
+        </div>
+        <div class="field full">
+          <label for="eaDeskripsi">Deskripsi</label>
+          <textarea id="eaDeskripsi" class="textarea"></textarea>
+        </div>
+        <div class="field full">
+          <label class="checkbox-row">
+            <input type="checkbox" id="eaSiapWeb">
+            <span>Tandai Album <b>Siap Web</b></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="editAlbumModal">Batal</button>
+      <button class="btn btn-primary" id="btnSaveEditAlbum">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: SLIDESHOW LAUNCHER ========== -->
+<div id="slideshowLaunchModal" class="modal-backdrop hidden">
+  <div class="modal narrow">
+    <div class="modal-header">
+      <h2>Pengaturan Slideshow &amp; Kiosk</h2>
+      <button class="btn btn-ghost btn-icon" data-close="slideshowLaunchModal">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="field">
+        <label for="ssSource">Sumber Foto</label>
+        <select id="ssSource" class="select">
+          <option value="sorotan">Daftar Sorotan (★)</option>
+          <option value="filtered">Hasil Filter Saat Ini</option>
+          <option value="siapweb">Semua Foto Siap Web</option>
+          <option value="all">Semua Foto Arsip</option>
+          <option value="album" id="ssOptAlbum" class="hidden">Album yang Sedang Dibuka</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ssOrient">Orientasi</label>
+          <select id="ssOrient" class="select">
+            <option value="">Semua</option>
+            <option value="Landscape">Landscape (TV/LCD)</option>
+            <option value="Portrait">Portrait</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ssSpeed">Kecepatan</label>
+          <select id="ssSpeed" class="select">
+            <option value="3000">3 detik</option>
+            <option value="5000" selected>5 detik</option>
+            <option value="8000">8 detik</option>
+            <option value="12000">12 detik</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ssOrder">Urutan</label>
+          <select id="ssOrder" class="select">
+            <option value="chrono">Kronologis</option>
+            <option value="shuffle">Acak (Shuffle)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ssEffect">Efek Transisi</label>
+          <select id="ssEffect" class="select">
+            <option value="kenburns">Ken Burns (Zoom Halus)</option>
+            <option value="fade">Crossfade Saja</option>
+          </select>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="ssAutoFullscreen" checked>
+        <span>Otomatis masuk mode Layar Penuh (Fullscreen)</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="ssStartKiosk">
+        <span>Aktifkan <b>Kunci Layar Kiosk</b> (aman untuk TV lobi/ruang tamu)</span>
+      </label>
+      <div id="ssCountPreview" class="info-note"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="slideshowLaunchModal">Batal</button>
+      <button class="btn btn-amber" id="btnStartSlideshowNow">▶ Mulai Tayang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: USER FORM (ADMIN) ========== -->
+<div id="userModal" class="modal-backdrop hidden">
+  <div class="modal narrow">
+    <div class="modal-header">
+      <h2 id="userModalTitle">Tambah Petugas</h2>
+      <button class="btn btn-ghost btn-icon" data-close="userModal">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="field">
+        <label for="uNama">Nama Lengkap *</label>
+        <input id="uNama" class="input" type="text" placeholder="Contoh: Budi Santoso, S.Pd">
+      </div>
+      <div class="field">
+        <label for="uJabatan">Jabatan / Unit</label>
+        <input id="uJabatan" class="input" type="text" placeholder="Humas / Staf TU / Pembina OSIS">
+      </div>
+      <div class="field">
+        <label for="uRole">Hak Akses (Role)</label>
+        <select id="uRole" class="select">
+          <option value="PETUGAS">PETUGAS — Upload, edit/hapus milik sendiri, unduh</option>
+          <option value="VIEWER">VIEWER — Lihat &amp; putar Slideshow saja (TV/Kepsek)</option>
+          <option value="ADMIN">ADMIN — Akses penuh, kelola PIN, sampah &amp; log</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="uPin" id="uPinLabel">PIN Akses (minimal 6 karakter/angka) *</label>
+        <input id="uPin" class="input" type="password" autocomplete="new-password" placeholder="Kosongkan saat edit jika tidak diubah">
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="uAktif" checked>
+        <span>Akun Aktif</span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="userModal">Batal</button>
+      <button class="btn btn-primary" id="btnSaveUser">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: SERVER CONFIG ========== -->
+<div id="serverCfgModal" class="modal-backdrop hidden">
+  <div class="modal narrow">
+    <div class="modal-header">
+      <h2>Pengaturan URL Server Backend</h2>
+      <button class="btn btn-ghost btn-icon" data-close="serverCfgModal">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+      <p style="font-size:0.83rem;color:var(--text-muted);">
+        Tempelkan URL Web App Google Apps Script (berakhiran <span class="mono">/exec</span>) hasil deploy dari file <span class="mono">GAS_Arsip.js</span>. URL disimpan di browser ini.
+      </p>
+      <div class="field">
+        <label for="cfgGasUrl">URL Web App GAS</label>
+        <input id="cfgGasUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div id="cfgTestResult" class="info-note hidden"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btnTestServer">Tes Koneksi</button>
+      <button class="btn btn-primary" id="btnSaveServer">Simpan URL</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: YOUTUBE PLAYER ========== -->
+<div id="ytModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="ytModalTitle">Video Dokumentasi (YouTube Unlisted)</h2>
+      <button class="btn btn-ghost btn-icon" id="btnCloseYt">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="yt-frame-wrap" id="ytFrameWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: CONFIRM & KIOSK UNLOCK ========== -->
+<div id="confirmModal" class="modal-backdrop hidden" style="z-index:9600;">
+  <div class="modal narrow">
+    <div class="modal-header">
+      <h2 id="cfTitle">Konfirmasi</h2>
+    </div>
+    <div class="modal-body">
+      <p id="cfMsg" style="font-size:0.9rem;color:var(--text-muted);line-height:1.5;"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cfCancel">Batal</button>
+      <button class="btn btn-danger" id="cfOk">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div id="kioskUnlockModal" class="modal-backdrop hidden" style="z-index:9700;">
+  <div class="modal narrow">
+    <div class="modal-header">
+      <h2>Buka Kunci Layar Kiosk</h2>
+      <button class="btn btn-ghost btn-icon" data-close="kioskUnlockModal">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+      <p style="font-size:0.84rem;color:var(--text-muted);">Masukkan PIN petugas/admin untuk keluar dari kunci layar Kiosk.</p>
+      <input id="kioskPinInput" class="input" type="password" placeholder="Masukkan PIN" style="text-align:center;letter-spacing:0.2em;">
+      <div id="kioskPinErr" class="login-error hidden"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="kioskUnlockModal">Batal</button>
+      <button class="btn btn-primary" id="btnSubmitKioskUnlock">Buka Kunci</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LIGHTBOX ========== -->
+<div id="lightboxModal" class="hidden">
+  <div class="lb-top">
+    <div style="min-width:0;">
+      <div id="lbTitle" style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
+      <div id="lbMeta" style="font-size:0.75rem;color:#9cb8ac;"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn btn-amber btn-sm" id="lbBtnSlideFrom">▶ Slideshow</button>
+      <button class="btn btn-ghost btn-sm" id="lbBtnClose" style="color:#ecfdf5;border-color:rgba(255,255,255,0.2);">✕ Tutup</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+    <div id="lbLoading" class="ss-loading-pill hidden"><span class="spinner"></span> Memuat foto resolusi penuh...</div>
+    <img id="lbImg" alt="Pratinjau foto">
+    <button class="lb-nav next" id="lbNext" aria-label="Foto berikutnya">›</button>
+  </div>
+  <div class="lb-bottom">
+    <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;">
+      <input id="lbCaptionInput" class="input" type="text" placeholder="Tambah keterangan foto..." style="padding:7px 10px;font-size:0.83rem;">
+      <button class="btn btn-secondary btn-sm" id="lbSaveCaption">Simpan</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" id="lbToggleStar" style="color:#fef3c7;">★ Sorotan</button>
+      <button class="btn btn-ghost btn-sm" id="lbToggleWeb" style="color:#bae6fd;">🌐 Siap Web</button>
+      <button class="btn btn-secondary btn-sm" id="lbDownload">⬇ Unduh</button>
+      <button class="btn btn-danger btn-sm" id="lbDelete">🗑 Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CINEMA / KIOSK SLIDESHOW ========== -->
+<div id="slideshowOverlay" class="hidden">
+  <div class="ss-backdrop" id="ssBackdrop"></div>
+  <img id="ssLayerA" class="ss-layer" alt="">
+  <img id="ssLayerB" class="ss-layer" alt="">
+  <div id="ssLoading" class="ss-loading-pill hidden"><span class="spinner"></span> Memuat foto...</div>
+
+  <div class="ss-top-bar" id="ssTopBar">
+    <div class="ss-brand">
+      <span>SMA Negeri 2 Kampar</span>
+      <span style="color:var(--emerald-400);">&bull;</span>
+      <span id="ssModeLabel" style="font-weight:500;color:#d1fae5;">Galeri Dokumentasi</span>
+    </div>
+    <div class="ss-controls">
+      <button class="ss-ctrl-btn" id="ssBtnPrev">‹ Prev</button>
+      <button class="ss-ctrl-btn" id="ssBtnPlay">❚❚ Jeda</button>
+      <button class="ss-ctrl-btn" id="ssBtnNext">Next ›</button>
+      <select class="ss-ctrl-btn" id="ssLiveSpeed" aria-label="Kecepatan slideshow">
+        <option value="3000">3 dtk</option>
+        <option value="5000">5 dtk</option>
+        <option value="8000">8 dtk</option>
+        <option value="12000">12 dtk</option>
+      </select>
+      <button class="ss-ctrl-btn" id="ssBtnShuffle">Urut</button>
+      <button class="ss-ctrl-btn" id="ssBtnEffect">Ken Burns</button>
+      <button class="ss-ctrl-btn" id="ssBtnFullscreen">⛶ Fullscreen</button>
+      <button class="ss-ctrl-btn" id="ssBtnKioskLock">🔒 Kunci Kiosk</button>
+      <button class="ss-ctrl-btn" id="ssBtnClose" style="background:rgba(159,18,57,0.75);border-color:rgba(251,113,133,0.45);">✕ Tutup</button>
+    </div>
+  </div>
+
+  <div class="ss-caption-bar" id="ssCaptionBar">
+    <div style="min-width:0;flex:1;">
+      <div class="ss-info-title" id="ssInfoTitle">-</div>
+      <div class="ss-info-meta" id="ssInfoMeta"></div>
+      <div class="ss-info-caption" id="ssInfoCaption"></div>
+    </div>
+    <div class="ss-counter" id="ssCounter">0 / 0</div>
+  </div>
+
+  <button class="ss-kiosk-unlock hidden" id="ssKioskUnlockBtn">🔒 Buka Kunci Kiosk</button>
+  <div class="ss-progress-line" id="ssProgressLine"></div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div id="toastWrap"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /**
+   * === KONFIGURASI UTAMA ===
+   * Setelah men-deploy GAS_Arsip.js sebagai Web App, tempelkan URL (.../exec)
+   * di konstanta DEFAULT_GAS_URL di bawah ini sebelum mengunggah ke GitHub Pages.
+   * Jika dikosongkan, Admin bisa mengisinya melalui tombol "Atur Server".
+   */
+  const DEFAULT_GAS_URL = '';
+
+  const LS_URL_KEY   = 'sman2k_arsip_gas_url';
+  const LS_THEME_KEY = 'sman2k_arsip_theme';
+  const LS_CKEY      = 'sman2k_arsip_client_key';
+  const SS_TOKEN_KEY = 'sman2k_arsip_sess_token';
+  const SS_USER_KEY  = 'sman2k_arsip_sess_user';
+
+  const ALBUMS_PER_PAGE = 16;
+  const PHOTOS_PER_PAGE = 24;
+  const THUMB_BATCH_SIZE = 6;
+  const FULL_CACHE_LIMIT = 24;
+  const IDLE_LOGOUT_MS = 60 * 60 * 1000; // 60 menit
+
+  // === STATE APLIKASI ===
+  const state = {
+    token: sessionStorage.getItem(SS_TOKEN_KEY) || '',
+    user: null,
+    categories: ['Akademik', 'Kesiswaan', 'Rapat/Dinas', 'Sarpras', 'Prestasi', 'Ekstrakurikuler', 'Umum'],
+    albums: [],
+    albumMap: new Map(),
+    photos: [],
+    photoMap: new Map(),
+    stats: { totalAlbum: 0, totalFoto: 0, totalSorotan: 0, totalSiapWeb: 0, totalKB: 0 },
+    activeTab: 'albums',
+    albumPage: 1,
+    photoPage: 1,
+    currentAlbumId: null,
+    uploadMode: 'new',
+    uploadQueue: [],
+    uploading: false,
+    editingAlbumId: null,
+    editingUserId: null,
+    logsCache: [],
+    // Cache media privat hanya di RAM browser (dibersihkan saat logout!)
+    thumbCache: new Map(),
+    fullCache: new Map(),
+    inflightFull: new Map(),
+    thumbQueue: [],
+    thumbPendingSet: new Set(),
+    thumbBusy: false,
+    // Lightbox
+    lbList: [],
+    lbIndex: -1,
+    // Slideshow
+    ssList: [],
+    ssIndex: 0,
+    ssPlaying: true,
+    ssSpeed: 5000,
+    ssShuffle: false,
+    ssEffect: 'kenburns',
+    ssKiosk: false,
+    ssLayerFlip: false,
+    ssTimer: null,
+    ssUiTimer: null,
+    ssKeepAliveTimer: null,
+    ssAnimFrame: null,
+    ssStartedAt: 0,
+    idleTimer: null
+  };
+
+  // === SHORTCUT DOM & HELPER ===
+  const $ = (id) => document.getElementById(id);
+
+  function esc(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function getGasUrl() {
+    return (DEFAULT_GAS_URL || localStorage.getItem(LS_URL_KEY) || '').trim();
+  }
+
+  function getClientKey() {
+    let ck = localStorage.getItem(LS_CKEY);
+    if (!ck) {
+      ck = 'ck_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      localStorage.setItem(LS_CKEY, ck);
+    }
+    return ck;
+  }
+
+  function toast(msg, type = 'ok', ms = 3400) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+    el.textContent = msg;
+    $('toastWrap').appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, ms);
+  }
+
+  function confirmDialog(title, msg, okLabel = 'Lanjutkan') {
+    return new Promise((resolve) => {
+      $('cfTitle').textContent = title;
+      $('cfMsg').textContent = msg;
+      $('cfOk').textContent = okLabel;
+      $('confirmModal').classList.remove('hidden');
+      const cleanup = (res) => {
+        $('confirmModal').classList.add('hidden');
+        $('cfOk').onclick = null;
+        $('cfCancel').onclick = null;
+        resolve(res);
+      };
+      $('cfOk').onclick = () => cleanup(true);
+      $('cfCancel').onclick = () => cleanup(false);
+    });
+  }
+
+  function formatTglIndo(iso) {
+    if (!iso || iso.length < 10) return iso || '-';
+    const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const p = iso.slice(0, 10).split('-');
+    const m = parseInt(p[1], 10) - 1;
+    return `${parseInt(p[2], 10)} ${months[m] || p[1]} ${p[0]}`;
+  }
+
+  function formatMB(kb) {
+    if (!kb || kb <= 0) return '0 MB';
+    return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
+  }
+
+  function canEditItem(idPembuat) {
+    if (!state.user) return false;
+    if (state.user.role === 'ADMIN') return true;
+    return state.user.role === 'PETUGAS' && String(idPembuat) === String(state.user.idUser);
+  }
+
+  function extractYtId(url) {
+    const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function cleanSlug(text) {
+    return String(text || 'item')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'item';
+  }
+
+  // === TEMA GELAP / TERANG ===
+  function applyTheme(theme) {
+    const t = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem(LS_THEME_KEY, t);
+    document.querySelectorAll('.theme-lbl').forEach(el => { el.textContent = t === 'dark' ? 'Terang' : 'Gelap'; });
+  }
+  applyTheme(localStorage.getItem(LS_THEME_KEY) || 'dark');
+  document.querySelectorAll('.btn-theme-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  // === API WRAPPER (CORS-FREE text/plain POST ke GAS) ===
+  async function apiPost(action, payload = {}, timeoutMs = 45000) {
+    const url = getGasUrl();
+    if (!url) throw new Error('URL Server Backend belum diatur.');
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action, token: state.token }, payload)),
+        signal: ctrl.signal
+      });
+      const data = await res.json();
+      if (data && data.code === 'UNAUTHORIZED') {
+        clearSessionLocal();
+        showLogin('Sesi Anda telah berakhir. Silakan login kembali.');
+        throw new Error(data.error || 'Sesi berakhir.');
+      }
+      return data;
+    } catch (err) {
+      if (err.name === 'AbortError') throw new Error('Koneksi ke server terlalu lama (timeout). Coba ulangi.');
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function clearSessionLocal() {
+    state.token = '';
+    state.user = null;
+    state.albums = [];
+    state.photos = [];
+    state.albumMap.clear();
+    state.photoMap.clear();
+    state.thumbCache.clear();
+    state.fullCache.clear();
+    state.inflightFull.clear();
+    state.thumbQueue = [];
+    state.thumbPendingSet.clear();
+    sessionStorage.removeItem(SS_TOKEN_KEY);
+    sessionStorage.removeItem(SS_USER_KEY);
+    stopIdleTimer();
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(state.idleTimer);
+    if (!state.token) return;
+    state.idleTimer = setTimeout(() => {
+      if (!$('slideshowOverlay').classList.contains('hidden') && state.ssPlaying) {
+        resetIdleTimer();
+        return;
+      }
+      clearSessionLocal();
+      showLogin('Sesi otomatis berakhir karena tidak ada aktivitas selama 60 menit.');
+    }, IDLE_LOGOUT_MS);
+  }
+  function stopIdleTimer() { clearTimeout(state.idleTimer); }
+  ['click','keydown','mousemove','touchstart'].forEach(ev => {
+    window.addEventListener(ev, () => { if (state.token) resetIdleTimer(); }, { passive: true });
+  });
+
+  // === LOGIN & BOOTSTRAP ===
+  function showLogin(errMsg = '') {
+    if (!$('slideshowOverlay').classList.contains('hidden')) closeSlideshow(true);
+    $('appShell').classList.add('hidden');
+    $('loginScreen').classList.remove('hidden');
+    $('setupBanner').classList.toggle('hidden', !!getGasUrl());
+    $('pinInput').value = '';
+    if (errMsg) {
+      $('loginError').textContent = errMsg;
+      $('loginError').classList.remove('hidden');
+    } else {
+      $('loginError').classList.add('hidden');
+    }
+  }
+
+  $('togglePinVis').addEventListener('click', () => {
+    const inp = $('pinInput');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    inp.focus();
+  });
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const url = getGasUrl();
+    if (!url) { openServerCfg(); return; }
+    const pin = $('pinInput').value.trim();
+    if (!pin) return;
+
+    $('btnLogin').disabled = true;
+    $('btnLogin').innerHTML = '<span class="spinner"></span> Memverifikasi...';
+    $('loginError').classList.add('hidden');
+    try {
+      const res = await apiPost('login', { pin, clientKey: getClientKey() });
+      if (!res.ok) {
+        $('loginError').textContent = res.error || 'PIN akses tidak sesuai.';
+        $('loginError').classList.remove('hidden');
+        return;
+      }
+      state.token = res.token;
+      state.user = res.user;
+      sessionStorage.setItem(SS_TOKEN_KEY, res.token);
+      sessionStorage.setItem(SS_USER_KEY, JSON.stringify(res.user));
+      resetIdleTimer();
+      await enterApp();
+    } catch (err) {
+      $('loginError').textContent = err.message || 'Gagal menghubungi server.';
+      $('loginError').classList.remove('hidden');
+    } finally {
+      $('btnLogin').disabled = false;
+      $('btnLogin').textContent = 'Masuk ke E-Arsip';
+    }
+  });
+
+  $('btnLogout').addEventListener('click', async () => {
+    try { await apiPost('logout'); } catch (e) {}
+    clearSessionLocal();
+    showLogin('');
+    toast('Berhasil keluar dari E-Arsip.');
+  });
+
+  async function enterApp() {
+    $('loginScreen').classList.add('hidden');
+    $('appShell').classList.remove('hidden');
+    const role = state.user ? state.user.role : 'VIEWER';
+    $('navUserName').textContent = state.user ? state.user.nama : '-';
+    $('navUserRole').textContent = role;
+    $('navUserRole').className = 'role-badge ' + role;
+    $('btnOpenUploadTop').classList.toggle('hidden', role === 'VIEWER');
+    $('tabBtnAdmin').classList.toggle('hidden', role !== 'ADMIN');
+    await loadBootstrap();
+  }
+
+  async function loadBootstrap() {
+    $('albumGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><span class="spinner"></span><p style="margin-top:10px;">Memuat indeks arsip dari server privat...</p></div>';
+    try {
+      const res = await apiPost('getBootstrapData');
+      if (!res.ok) throw new Error(res.error || 'Gagal memuat data.');
+      state.user = res.user;
+      state.categories = res.categories || state.categories;
+      state.albums = res.albums || [];
+      state.photos = res.photos || [];
+      state.stats = res.stats || state.stats;
+      rebuildMaps();
+      updateStatsUI();
+      populateFilterSelects();
+      renderCurrentTab();
+    } catch (err) {
+      toast(err.message, 'error');
+      $('albumGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Gagal memuat data</h3><p>${esc(err.message)}</p></div>`;
+    }
+  }
+
+  function rebuildMaps() {
+    state.albumMap.clear();
+    state.albums.forEach(a => state.albumMap.set(a.idAlbum, a));
+    state.photoMap.clear();
+    state.photos.forEach(p => state.photoMap.set(p.id, p));
+  }
+
+  function updateStatsUI() {
+    let sor = 0, web = 0, kb = 0;
+    state.photos.forEach(p => {
+      if (p.s) sor++;
+      if (p.w) web++;
+      kb += Number(p.k || 0);
+    });
+    $('statAlbums').textContent = state.albums.length.toLocaleString('id-ID');
+    $('statPhotos').textContent = state.photos.length.toLocaleString('id-ID');
+    $('statSorotan').textContent = sor.toLocaleString('id-ID');
+    $('statSiapWeb').textContent = web.toLocaleString('id-ID');
+    $('statStorage').textContent = `Estimasi ${formatMB(kb)} terpakai`;
+  }
+
+  function populateFilterSelects() {
+    const tps = [...new Set(state.albums.map(a => a.tahunPelajaran).filter(Boolean))].sort().reverse();
+    const curTp = $('fTP').value;
+    $('fTP').innerHTML = '<option value="">Semua Tahun</option>' + tps.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    if (tps.includes(curTp)) $('fTP').value = curTp;
+
+    const curKat = $('fKategori').value;
+    $('fKategori').innerHTML = '<option value="">Semua Kategori</option>' + state.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (state.categories.includes(curKat)) $('fKategori').value = curKat;
+
+    const catOpts = state.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    $('upKategori').innerHTML = catOpts;
+    $('eaKategori').innerHTML = catOpts;
+  }
+
+  $('btnRefresh').addEventListener('click', async () => {
+    toast('Menyinkronkan indeks terbaru...');
+    await loadBootstrap();
+  });
+
+  // === PROXY THUMBNAIL BATCH QUEUE & FULL CACHE ===
+  function enqueueThumbs(ids) {
+    ids.forEach(id => {
+      if (!id || state.thumbCache.has(id) || state.thumbPendingSet.has(id)) return;
+      state.thumbPendingSet.add(id);
+      state.thumbQueue.push(id);
+    });
+    processThumbQueue();
+  }
+
+  async function processThumbQueue() {
+    if (state.thumbBusy || state.thumbQueue.length === 0 || !state.token) return;
+    state.thumbBusy = true;
+    while (state.thumbQueue.length > 0 && state.token) {
+      const batch = state.thumbQueue.splice(0, THUMB_BATCH_SIZE);
+      try {
+        const res = await apiPost('getThumbs', { ids: batch }, 60000);
+        if (res && res.ok && res.thumbs) {
+          Object.entries(res.thumbs).forEach(([id, dataUri]) => {
+            state.thumbCache.set(id, dataUri);
+            applyThumbToDom(id, dataUri);
+          });
+          (res.missing || []).forEach(id => markThumbMissing(id));
+        }
+      } catch (e) {
+        batch.forEach(id => state.thumbPendingSet.delete(id));
+        break;
+      } finally {
+        batch.forEach(id => state.thumbPendingSet.delete(id));
+      }
+    }
+    state.thumbBusy = false;
+  }
+
+  function applyThumbToDom(id, dataUri) {
+    document.querySelectorAll(`[data-thumb-slot="${CSS.escape(id)}"]`).forEach(slot => {
+      slot.innerHTML = `<img src="${dataUri}" alt="Thumbnail">`;
+    });
+  }
+
+  function markThumbMissing(id) {
+    document.querySelectorAll(`[data-thumb-slot="${CSS.escape(id)}"]`).forEach(slot => {
+      slot.innerHTML = '<div class="cover-placeholder"><span>Tidak tersedia</span></div>';
+    });
+  }
+
+  async function fetchFullPhoto(idFoto) {
+    if (state.fullCache.has(idFoto)) {
+      const val = state.fullCache.get(idFoto);
+      state.fullCache.delete(idFoto);
+      state.fullCache.set(idFoto, val);
+      return val;
+    }
+    if (state.inflightFull.has(idFoto)) return state.inflightFull.get(idFoto);
+
+    const p = apiPost('getFoto', { idFoto, mode: 'full' }, 60000).then(res => {
+      if (!res.ok) throw new Error(res.error || 'Gagal memuat foto.');
+      if (state.fullCache.size >= FULL_CACHE_LIMIT) {
+        const oldestKey = state.fullCache.keys().next().value;
+        state.fullCache.delete(oldestKey);
+      }
+      state.fullCache.set(idFoto, res.dataUri);
+      return res.dataUri;
+    }).finally(() => {
+      state.inflightFull.delete(idFoto);
+    });
+
+    state.inflightFull.set(idFoto, p);
+    return p;
+  }
+
+  // === FILTER LOGIC ===
+  function getFilterValues() {
+    return {
+      kw: $('fKeyword').value.trim().toLowerCase(),
+      tp: $('fTP').value,
+      kat: $('fKategori').value,
+      orient: $('fOrientasi').value,
+      from: $('fDateFrom').value,
+      to: $('fDateTo').value,
+      sorotan: $('fSorotan').checked,
+      siapWeb: $('fSiapWeb').checked
+    };
+  }
+
+  function getFilteredPhotos() {
+    const f = getFilterValues();
+    return state.photos.filter(p => {
+      const alb = state.albumMap.get(p.a);
+      if (!alb) return false;
+      if (f.tp && alb.tahunPelajaran !== f.tp) return false;
+      if (f.kat && alb.kategori !== f.kat) return false;
+      if (f.orient && p.o !== f.orient) return false;
+      if (f.from && alb.tanggal < f.from) return false;
+      if (f.to && alb.tanggal > f.to) return false;
+      if (f.sorotan && !p.s) return false;
+      if (f.siapWeb && !p.w && !alb.siapWeb) return false;
+      if (f.kw) {
+        const hay = `${alb.judul} ${alb.lokasi} ${alb.tag} ${alb.deskripsi} ${alb.diuploadOleh} ${p.n} ${p.c} ${p.u}`.toLowerCase();
+        if (!hay.includes(f.kw)) return false;
+      }
+      return true;
+    });
+  }
+
+  function getFilteredAlbums() {
+    const f = getFilterValues();
+    const hasPhotoFilter = !!(f.orient || f.sorotan);
+    const matchingAlbumByPhoto = new Set();
+    if (hasPhotoFilter) {
+      state.photos.forEach(p => {
+        if (f.orient && p.o !== f.orient) return;
+        if (f.sorotan && !p.s) return;
+        matchingAlbumByPhoto.add(p.a);
+      });
+    }
+    return state.albums.filter(a => {
+      if (f.tp && a.tahunPelajaran !== f.tp) return false;
+      if (f.kat && a.kategori !== f.kat) return false;
+      if (f.from && a.tanggal < f.from) return false;
+      if (f.to && a.tanggal > f.to) return false;
+      if (f.siapWeb && !a.siapWeb) {
+        const anyWebPhoto = state.photos.some(p => p.a === a.idAlbum && p.w);
+        if (!anyWebPhoto) return false;
+      }
+      if (hasPhotoFilter && !matchingAlbumByPhoto.has(a.idAlbum)) return false;
+      if (f.kw) {
+        const hay = `${a.judul} ${a.lokasi} ${a.tag} ${a.deskripsi} ${a.diuploadOleh} ${a.kategori}`.toLowerCase();
+        const photoHit = state.photos.some(p => p.a === a.idAlbum && (`${p.c} ${p.n}`).toLowerCase().includes(f.kw));
+        if (!hay.includes(f.kw) && !photoHit) return false;
+      }
+      return true;
+    });
+  }
+
+  ['fKeyword','fTP','fKategori','fOrientasi','fDateFrom','fDateTo','fSorotan','fSiapWeb'].forEach(id => {
+    const ev = id === 'fKeyword' ? 'input' : 'change';
+    $(id).addEventListener(ev, () => {
+      state.albumPage = 1;
+      state.photoPage = 1;
+      renderCurrentTab();
+    });
+  });
+
+  $('btnResetFilter').addEventListener('click', () => {
+    $('fKeyword').value = '';
+    $('fTP').value = '';
+    $('fKategori').value = '';
+    $('fOrientasi').value = '';
+    $('fDateFrom').value = '';
+    $('fDateTo').value = '';
+    $('fSorotan').checked = false;
+    $('fSiapWeb').checked = false;
+    state.albumPage = 1;
+    state.photoPage = 1;
+    renderCurrentTab();
+  });
+
+  // === TABS ===
+  document.querySelectorAll('.tabs-bar .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      state.activeTab = tab;
+      document.querySelectorAll('.tabs-bar .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      $('filterPanel').classList.toggle('hidden', tab === 'admin');
+      $('viewAlbums').classList.toggle('hidden', tab !== 'albums');
+      $('viewPhotos').classList.toggle('hidden', tab !== 'photos');
+      $('viewAdmin').classList.toggle('hidden', tab !== 'admin');
+      renderCurrentTab();
+    });
+  });
+
+  function renderCurrentTab() {
+    if (state.activeTab === 'albums') renderAlbums();
+    else if (state.activeTab === 'photos') renderExplorerPhotos();
+    else if (state.activeTab === 'admin') loadAdminPane(currentAdminSubtab);
+  }
+
+  // === RENDER ALBUMS ===
+  function renderAlbums() {
+    const list = getFilteredAlbums();
+    $('filterSummary').textContent = `${list.length} album ditemukan`;
+    if (list.length === 0) {
+      $('albumGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Belum ada album sesuai filter</h3><p>Coba reset filter atau unggah dokumentasi kegiatan baru.</p></div>`;
+      $('albumPager').innerHTML = '';
+      return;
+    }
+
+    const totalPages = Math.ceil(list.length / ALBUMS_PER_PAGE);
+    if (state.albumPage > totalPages) state.albumPage = totalPages;
+    const start = (state.albumPage - 1) * ALBUMS_PER_PAGE;
+    const pageItems = list.slice(start, start + ALBUMS_PER_PAGE);
+    const needThumbs = [];
+
+    $('albumGrid').innerHTML = pageItems.map(a => {
+      const cached = a.coverIdFoto ? state.thumbCache.get(a.coverIdFoto) : null;
+      if (a.coverIdFoto && !cached) needThumbs.push(a.coverIdFoto);
+      const coverHtml = a.coverIdFoto
+        ? (cached ? `<img src="${cached}" alt="${esc(a.judul)}">` : `<div class="shimmer" style="width:100%;height:100%;"></div>`)
+        : `<div class="cover-placeholder"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Belum ada foto</span></div>`;
+
+      const tags = (a.tag || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 3);
+      return `
+        <article class="album-card" data-open-album="${esc(a.idAlbum)}">
+          <div class="album-cover">
+            <div style="width:100%;height:100%;" data-thumb-slot="${esc(a.coverIdFoto || '')}">${coverHtml}</div>
+            <div class="cover-badges">
+              <span class="pill">${esc(a.kategori)}</span>
+              <div style="display:flex;gap:4px;">
+                ${a.siapWeb ? '<span class="pill web">Web</span>' : ''}
+                ${a.youtubeUrl ? '<span class="pill yt">▶ Video</span>' : ''}
+              </div>
+            </div>
+            <div class="cover-count">${a.jumlahFoto} foto</div>
+          </div>
+          <div class="album-body">
+            <div class="album-title">${esc(a.judul)}</div>
+            <div class="album-meta">
+              <span>${esc(formatTglIndo(a.tanggal))}</span>
+              <span>&bull;</span>
+              <span>TP ${esc(a.tahunPelajaran)}</span>
+              ${a.lokasi ? `<span>&bull; ${esc(a.lokasi)}</span>` : ''}
+            </div>
+            ${tags.length ? `<div class="album-tags">${tags.map(t => `<span class="tag-chip">#${esc(t)}</span>`).join('')}</div>` : ''}
+          </div>
+        </article>`;
+    }).join('');
+
+    $('albumGrid').querySelectorAll('[data-open-album]').forEach(card => {
+      card.addEventListener('click', () => openAlbumDetail(card.dataset.openAlbum));
+    });
+
+    renderPager('albumPager', state.albumPage, totalPages, (p) => {
+      state.albumPage = p;
+      renderAlbums();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    enqueueThumbs(needThumbs);
+  }
+
+  // === RENDER PHOTO CARD BUILDER ===
+  function buildPhotoCardHtml(p, showAlbumTitle = false) {
+    const cached = state.thumbCache.get(p.id);
+    const alb = state.albumMap.get(p.a);
+    const canEdit = canEditItem(p.p);
+    const imgInner = cached ? `<img src="${cached}" alt="${esc(p.n)}">` : `<div class="shimmer"></div>`;
+    return `
+      <div class="photo-card" data-photo-id="${esc(p.id)}">
+        <div class="photo-thumb" data-open-lb="${esc(p.id)}">
+          <div style="width:100%;height:100%;" data-thumb-slot="${esc(p.id)}">${imgInner}</div>
+          <div class="photo-flags">
+            ${p.s ? '<span class="pill star">★</span>' : ''}
+            ${p.w ? '<span class="pill web">Web</span>' : ''}
+          </div>
+          <span class="photo-orient">${esc(p.o)}</span>
+        </div>
+        <div class="photo-foot">
+          <div class="photo-name" title="${esc(p.n)}">${esc(showAlbumTitle && alb ? alb.judul : p.n)}</div>
+          ${p.c ? `<div class="photo-caption" title="${esc(p.c)}">${esc(p.c)}</div>` : ''}
+          <div class="photo-actions">
+            <div style="display:flex;gap:4px;">
+              ${canEdit ? `<button class="mini-btn ${p.s ? 'on-star' : ''}" data-act="star" data-id="${esc(p.id)}" title="Sorotan Slideshow">★</button>` : ''}
+              ${canEdit ? `<button class="mini-btn ${p.w ? 'on-web' : ''}" data-act="web" data-id="${esc(p.id)}" title="Siap Web">🌐</button>` : ''}
+            </div>
+            <div style="display:flex;gap:4px;">
+              ${state.user && state.user.role !== 'VIEWER' ? `<button class="mini-btn" data-act="dl" data-id="${esc(p.id)}" title="Unduh foto">⬇</button>` : ''}
+              ${canEdit ? `<button class="mini-btn del" data-act="del" data-id="${esc(p.id)}" title="Pindah ke Sampah">🗑</button>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindPhotoGridEvents(containerEl, listContext) {
+    containerEl.querySelectorAll('[data-open-lb]').forEach(el => {
+      el.addEventListener('click', () => openLightbox(listContext, el.dataset.openLb));
+    });
+    containerEl.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        const id = btn.dataset.id;
+        const p = state.photoMap.get(id);
+        if (!p) return;
+        if (act === 'star') await togglePhotoFlag(p, 'sorotan');
+        else if (act === 'web') await togglePhotoFlag(p, 'siapWeb');
+        else if (act === 'dl') await downloadSinglePhoto(p);
+        else if (act === 'del') await deleteSinglePhoto(p);
+      });
+    });
+  }
+
+  // === RENDER EXPLORER PHOTOS ===
+  function renderExplorerPhotos() {
+    const list = getFilteredPhotos();
+    $('filterSummary').textContent = `${list.length} foto ditemukan`;
+    if (list.length === 0) {
+      $('explorerPhotoGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Tidak ada foto sesuai filter</h3><p>Ubah filter pencarian untuk melihat foto lain.</p></div>`;
+      $('photoPager').innerHTML = '';
+      return;
+    }
+
+    const totalPages = Math.ceil(list.length / PHOTOS_PER_PAGE);
+    if (state.photoPage > totalPages) state.photoPage = totalPages;
+    const start = (state.photoPage - 1) * PHOTOS_PER_PAGE;
+    const pageItems = list.slice(start, start + PHOTOS_PER_PAGE);
+
+    $('explorerPhotoGrid').innerHTML = pageItems.map(p => buildPhotoCardHtml(p, true)).join('');
+    bindPhotoGridEvents($('explorerPhotoGrid'), list);
+    renderPager('photoPager', state.photoPage, totalPages, (pg) => {
+      state.photoPage = pg;
+      renderExplorerPhotos();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    enqueueThumbs(pageItems.filter(p => !state.thumbCache.has(p.id)).map(p => p.id));
+  }
+
+  function renderPager(elId, page, totalPages, onGo) {
+    if (totalPages <= 1) { $(elId).innerHTML = ''; return; }
+    $(elId).innerHTML = `
+      <button class="btn btn-ghost btn-sm" ${page <= 1 ? 'disabled' : ''} data-pg="${page - 1}">‹ Sebelumnya</button>
+      <span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">Halaman ${page} / ${totalPages}</span>
+      <button class="btn btn-ghost btn-sm" ${page >= totalPages ? 'disabled' : ''} data-pg="${page + 1}">Berikutnya ›</button>`;
+    $(elId).querySelectorAll('[data-pg]').forEach(b => {
+      b.addEventListener('click', () => onGo(parseInt(b.dataset.pg, 10)));
+    });
+  }
+
+  // === ALBUM DETAIL ===
+  function openAlbumDetail(idAlbum) {
+    const alb = state.albumMap.get(idAlbum);
+    if (!alb) return;
+    state.currentAlbumId = idAlbum;
+
+    $('adTitle').textContent = alb.judul;
+    $('adSub').textContent = `${alb.kategori} • ${formatTglIndo(alb.tanggal)} • TP ${alb.tahunPelajaran}`;
+    $('adMetaLine').innerHTML = `
+      ${alb.lokasi ? `<span>📍 ${esc(alb.lokasi)}</span>` : ''}
+      <span>👤 Diunggah oleh: <b>${esc(alb.diuploadOleh)}</b></span>
+      ${alb.siapWeb ? '<span style="color:var(--sky-400);font-weight:700;">🌐 Album Siap Web</span>' : ''}
+    `;
+    $('adDesc').textContent = alb.deskripsi || 'Tidak ada deskripsi tambahan.';
+    $('adDesc').classList.toggle('hidden', !alb.deskripsi);
+
+    const tags = (alb.tag || '').split(',').map(t => t.trim()).filter(Boolean);
+    $('adTags').innerHTML = tags.map(t => `<span class="tag-chip">#${esc(t)}</span>`).join('');
+    $('adTags').classList.toggle('hidden', tags.length === 0);
+
+    const canEdit = canEditItem(alb.idPembuat);
+    const isViewer = state.user && state.user.role === 'VIEWER';
+    $('adBtnAddPhotos').classList.toggle('hidden', isViewer);
+    $('adBtnEdit').classList.toggle('hidden', !canEdit);
+    $('adBtnDelete').classList.toggle('hidden', !canEdit);
+    $('adBtnDownloadAll').classList.toggle('hidden', isViewer);
+    $('adBtnYoutube').classList.toggle('hidden', !extractYtId(alb.youtubeUrl));
+    $('adOrientFilter').value = '';
+
+    renderAlbumDetailPhotos();
+    $('albumDetailModal').classList.remove('hidden');
+  }
+
+  function renderAlbumDetailPhotos() {
+    const idAlbum = state.currentAlbumId;
+    if (!idAlbum) return;
+    const orient = $('adOrientFilter').value;
+    const photos = state.photos.filter(p => p.a === idAlbum && (!orient || p.o === orient));
+    $('adPhotoCount').textContent = photos.length;
+
+    if (photos.length === 0) {
+      $('adPhotoGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Belum ada foto di tampilan ini</h3><p>Tambahkan foto ke album ini atau ubah filter orientasi.</p></div>`;
+      return;
+    }
+
+    $('adPhotoGrid').innerHTML = photos.map(p => buildPhotoCardHtml(p, false)).join('');
+    bindPhotoGridEvents($('adPhotoGrid'), photos);
+    enqueueThumbs(photos.filter(p => !state.thumbCache.has(p.id)).map(p => p.id));
+  }
+
+  $('adOrientFilter').addEventListener('change', renderAlbumDetailPhotos);
+
+  $('adBtnSlideshow').addEventListener('click', () => {
+    if (!state.currentAlbumId) return;
+    const orient = $('adOrientFilter').value;
+    const photos = state.photos.filter(p => p.a === state.currentAlbumId && (!orient || p.o === orient));
+    if (photos.length === 0) return toast('Album ini belum memiliki foto.', 'warn');
+    openSlideshowLauncher('album');
+  });
+
+  $('adBtnYoutube').addEventListener('click', () => {
+    const alb = state.albumMap.get(state.currentAlbumId);
+    const yid = alb ? extractYtId(alb.youtubeUrl) : '';
+    if (!yid) return;
+    $('ytModalTitle').textContent = 'Video: ' + alb.judul;
+    $('ytFrameWrap').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yid)}?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    $('ytModal').classList.remove('hidden');
+  });
+
+  $('btnCloseYt').addEventListener('click', () => {
+    $('ytFrameWrap').innerHTML = '';
+    $('ytModal').classList.add('hidden');
+  });
+
+  $('adBtnAddPhotos').addEventListener('click', () => {
+    const id = state.currentAlbumId;
+    openUploadModal('exist', id);
+  });
+
+  $('adBtnEdit').addEventListener('click', () => {
+    const alb = state.albumMap.get(state.currentAlbumId);
+    if (!alb) return;
+    state.editingAlbumId = alb.idAlbum;
+    $('eaJudul').value = alb.judul;
+    $('eaTanggal').value = alb.tanggal;
+    $('eaKategori').value = alb.kategori;
+    $('eaLokasi').value = alb.lokasi;
+    $('eaTag').value = alb.tag;
+    $('eaYoutube').value = alb.youtubeUrl || '';
+    $('eaDeskripsi').value = alb.deskripsi;
+    $('eaSiapWeb').checked = !!alb.siapWeb;
+    $('editAlbumModal').classList.remove('hidden');
+  });
+
+  $('btnSaveEditAlbum').addEventListener('click', async () => {
+    const idAlbum = state.editingAlbumId;
+    const alb = state.albumMap.get(idAlbum);
+    if (!alb) return;
+    const payload = {
+      idAlbum,
+      judul: $('eaJudul').value.trim(),
+      tanggal: $('eaTanggal').value,
+      kategori: $('eaKategori').value,
+      lokasi: $('eaLokasi').value.trim(),
+      tag: $('eaTag').value.trim(),
+      youtubeUrl: $('eaYoutube').value.trim(),
+      deskripsi: $('eaDeskripsi').value.trim(),
+      siapWeb: $('eaSiapWeb').checked
+    };
+    if (!payload.judul) return toast('Judul wajib diisi.', 'warn');
+    $('btnSaveEditAlbum').disabled = true;
+    try {
+      const res = await apiPost('updateAlbum', payload);
+      if (!res.ok) throw new Error(res.error);
+      Object.assign(alb, payload);
+      $('editAlbumModal').classList.add('hidden');
+      openAlbumDetail(idAlbum);
+      renderCurrentTab();
+      toast('Informasi album diperbarui.');
+    } catch (e) { toast(e.message, 'error'); }
+    finally { $('btnSaveEditAlbum').disabled = false; }
+  });
+
+  $('adBtnDelete').addEventListener('click', async () => {
+    const alb = state.albumMap.get(state.currentAlbumId);
+    if (!alb) return;
+    const ok = await confirmDialog(
+      'Pindahkan Album ke Sampah?',
+      `Album "${alb.judul}" beserta seluruh fotonya (${alb.jumlahFoto}) akan dipindahkan ke _Sampah_Arsip dan masih dapat dipulihkan oleh Admin.`,
+      'Pindahkan ke Sampah'
+    );
+    if (!ok) return;
+    try {
+      const res = await apiPost('deleteAlbum', { idAlbum: alb.idAlbum });
+      if (!res.ok) throw new Error(res.error);
+      state.albums = state.albums.filter(a => a.idAlbum !== alb.idAlbum);
+      state.photos = state.photos.filter(p => p.a !== alb.idAlbum);
+      rebuildMaps();
+      updateStatsUI();
+      $('albumDetailModal').classList.add('hidden');
+      renderCurrentTab();
+      toast('Album dipindahkan ke _Sampah_Arsip.');
+    } catch (e) { toast(e.message, 'error'); }
+  });
+
+  $('adBtnDownloadAll').addEventListener('click', async () => {
+    const photos = state.photos.filter(p => p.a === state.currentAlbumId);
+    if (!photos.length) return toast('Tidak ada foto untuk diunduh.', 'warn');
+    const ok = await confirmDialog('Unduh Semua Foto', `Akan mengunduh ${photos.length} foto satu per satu dengan nama file rapi. Izinkan browser bila meminta izin unduh banyak file.`, 'Mulai Unduh');
+    if (!ok) return;
+    toast(`Memulai unduh ${photos.length} foto...`);
+    let done = 0;
+    for (const p of photos) {
+      try {
+        await downloadSinglePhoto(p, true);
+        done++;
+        await new Promise(r => setTimeout(r, 450));
+      } catch (e) {}
+    }
+    toast(`Selesai mengunduh ${done} / ${photos.length} foto.`);
+  });
+
+  // === FOTO ACTIONS ===
+  async function togglePhotoFlag(p, flagName) {
+    const isStar = flagName === 'sorotan';
+    const nextVal = isStar ? !p.s : !p.w;
+    try {
+      const res = await apiPost('updateFoto', { idFoto: p.id, [flagName]: nextVal });
+      if (!res.ok) throw new Error(res.error);
+      if (isStar) p.s = nextVal ? 1 : 0; else p.w = nextVal ? 1 : 0;
+      updateStatsUI();
+      if (!$('albumDetailModal').classList.contains('hidden')) renderAlbumDetailPhotos();
+      if (state.activeTab === 'photos') renderExplorerPhotos();
+      toast(isStar ? (nextVal ? 'Ditambahkan ke Sorotan ★' : 'Dihapus dari Sorotan') : (nextVal ? 'Ditandai Siap Web 🌐' : 'Tanda Siap Web dilepas'));
+    } catch (e) { toast(e.message, 'error'); }
+  }
+
+  async function downloadSinglePhoto(p, silent = false) {
+    if (!silent) toast('Menyiapkan unduhan...');
+    const uri = await fetchFullPhoto(p.id);
+    const a = document.createElement('a');
+    a.href = uri;
+    a.download = p.n || 'dokumentasi.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  async function deleteSinglePhoto(p) {
+    const ok = await confirmDialog('Hapus Foto ke Sampah?', `Foto "${p.n}" akan dipindahkan ke _Sampah_Arsip. Admin dapat memulihkannya nanti.`, 'Hapus ke Sampah');
+    if (!ok) return false;
+    try {
+      const res = await apiPost('deleteFoto', { idFoto: p.id });
+      if (!res.ok) throw new Error(res.error);
+      state.photos = state.photos.filter(x => x.id !== p.id);
+      const alb = state.albumMap.get(p.a);
+      if (alb) {
+        alb.jumlahFoto = Math.max(0, (alb.jumlahFoto || 1) - 1);
+        if (alb.coverIdFoto === p.id) {
+          const next = state.photos.find(x => x.a === alb.idAlbum);
+          alb.coverIdFoto = next ? next.id : '';
+        }
+      }
+      state.photoMap.delete(p.id);
+      updateStatsUI();
+      if (!$('albumDetailModal').classList.contains('hidden')) renderAlbumDetailPhotos();
+      renderCurrentTab();
+      toast('Foto dipindahkan ke sampah.');
+      return true;
+    } catch (e) { toast(e.message, 'error'); return false; }
+  }
+
+  // === LIGHTBOX ===
+  async function openLightbox(list, idFoto) {
+    state.lbList = list;
+    state.lbIndex = list.findIndex(x => x.id === idFoto);
+    if (state.lbIndex < 0) return;
+    $('lightboxModal').classList.remove('hidden');
+    await showLightboxItem();
+  }
+
+  async function showLightboxItem() {
+    const p = state.lbList[state.lbIndex];
+    if (!p) return;
+    const alb = state.albumMap.get(p.a);
+    const canEdit = canEditItem(p.p);
+    const isViewer = state.user && state.user.role === 'VIEWER';
+
+    $('lbTitle').textContent = (alb ? alb.judul + ' — ' : '') + p.n;
+    $('lbMeta').textContent = `${state.lbIndex + 1} / ${state.lbList.length} • ${p.o} • ${p.k} KB • Oleh ${p.u}`;
+    $('lbCaptionInput').value = p.c || '';
+    $('lbCaptionInput').disabled = !canEdit;
+    $('lbSaveCaption').classList.toggle('hidden', !canEdit);
+    $('lbToggleStar').classList.toggle('hidden', !canEdit);
+    $('lbToggleWeb').classList.toggle('hidden', !canEdit);
+    $('lbDelete').classList.toggle('hidden', !canEdit);
+    $('lbDownload').classList.toggle('hidden', isViewer);
+    $('lbToggleStar').textContent = p.s ? '★ Sorotan (Aktif)' : '☆ Jadikan Sorotan';
+    $('lbToggleWeb').textContent = p.w ? '🌐 Siap Web (Aktif)' : '🌐 Tandai Siap Web';
+
+    // Tampilkan thumbnail sementara agar tidak berkedip hitam
+    const thumb = state.thumbCache.get(p.id);
+    if (thumb) $('lbImg').src = thumb;
+    $('lbLoading').classList.remove('hidden');
+    try {
+      const fullUri = await fetchFullPhoto(p.id);
+      if (state.lbList[state.lbIndex] && state.lbList[state.lbIndex].id === p.id) {
+        $('lbImg').src = fullUri;
+      }
+      // Preload tetangga berikutnya
+      const next = state.lbList[state.lbIndex + 1];
+      if (next) fetchFullPhoto(next.id).catch(() => {});
+    } catch (e) { toast(e.message, 'error'); }
+    finally { $('lbLoading').classList.add('hidden'); }
+  }
+
+  $('lbBtnClose').addEventListener('click', () => $('lightboxModal').classList.add('hidden'));
+  $('lbPrev').addEventListener('click', () => {
+    if (!state.lbList.length) return;
+    state.lbIndex = (state.lbIndex - 1 + state.lbList.length) % state.lbList.length;
+    showLightboxItem();
+  });
+  $('lbNext').addEventListener('click', () => {
+    if (!state.lbList.length) return;
+    state.lbIndex = (state.lbIndex + 1) % state.lbList.length;
+    showLightboxItem();
+  });
+  $('lbSaveCaption').addEventListener('click', async () => {
+    const p = state.lbList[state.lbIndex];
+    if (!p) return;
+    const caption = $('lbCaptionInput').value.trim();
+    try {
+      const res = await apiPost('updateFoto', { idFoto: p.id, caption });
+      if (!res.ok) throw new Error(res.error);
+      p.c = caption;
+      toast('Keterangan disimpan.');
+      if (!$('albumDetailModal').classList.contains('hidden')) renderAlbumDetailPhotos();
+    } catch (e) { toast(e.message, 'error'); }
+  });
+  $('lbToggleStar').addEventListener('click', async () => {
+    const p = state.lbList[state.lbIndex];
+    if (p) { await togglePhotoFlag(p, 'sorotan'); $('lbToggleStar').textContent = p.s ? '★ Sorotan (Aktif)' : '☆ Jadikan Sorotan'; }
+  });
+  $('lbToggleWeb').addEventListener('click', async () => {
+    const p = state.lbList[state.lbIndex];
+    if (p) { await togglePhotoFlag(p, 'siapWeb'); $('lbToggleWeb').textContent = p.w ? '🌐 Siap Web (Aktif)' : '🌐 Tandai Siap Web'; }
+  });
+  $('lbDownload').addEventListener('click', async () => {
+    const p = state.lbList[state.lbIndex];
+    if (p) { try { await downloadSinglePhoto(p); } catch (e) { toast(e.message, 'error'); } }
+  });
+  $('lbDelete').addEventListener('click', async () => {
+    const p = state.lbList[state.lbIndex];
+    if (!p) return;
+    const ok = await deleteSinglePhoto(p);
+    if (ok) {
+      state.lbList = state.lbList.filter(x => x.id !== p.id);
+      if (!state.lbList.length) $('lightboxModal').classList.add('hidden');
+      else { state.lbIndex = Math.min(state.lbIndex, state.lbList.length - 1); showLightboxItem(); }
+    }
+  });
+  $('lbBtnSlideFrom').addEventListener('click', () => {
+    const list = state.lbList.slice();
+    const idx = state.lbIndex;
+    $('lightboxModal').classList.add('hidden');
+    startSlideshow(list, { startIndex: idx, autoFullscreen: true, kiosk: false, label: 'Tayangan Album' });
+  });
+
+  // === UPLOAD & HTML5 CANVAS AUTO-COMPRESSION ===
+  $('btnOpenUploadTop').addEventListener('click', () => openUploadModal('new'));
+
+  function openUploadModal(mode = 'new', presetAlbumId = '') {
+    state.uploadMode = mode;
+    setUploadMode(mode);
+    const today = new Date().toISOString().slice(0, 10);
+    if (!$('upTanggal').value) $('upTanggal').value = today;
+
+    $('upSelectAlbum').innerHTML = state.albums.map(a =>
+      `<option value="${esc(a.idAlbum)}">${esc(a.tanggal)} — ${esc(a.judul)} (${a.jumlahFoto} foto)</option>`
+    ).join('');
+    if (presetAlbumId) $('upSelectAlbum').value = presetAlbumId;
+    $('uploadProgressWrap').classList.add('hidden');
+    $('uploadModal').classList.remove('hidden');
+  }
+
+  function setUploadMode(mode) {
+    state.uploadMode = mode;
+    $('upModeNew').classList.toggle('active', mode === 'new');
+    $('upModeExist').classList.toggle('active', mode === 'exist');
+    $('upNewFields').classList.toggle('hidden', mode !== 'new');
+    $('upExistFields').classList.toggle('hidden', mode !== 'exist');
+  }
+  $('upModeNew').addEventListener('click', () => setUploadMode('new'));
+  $('upModeExist').addEventListener('click', () => setUploadMode('exist'));
+
+  const dz = $('uploadDropzone');
+  dz.addEventListener('click', () => $('uploadFileInput').click());
+  dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('drop', (e) => {
+    e.preventDefault(); dz.classList.remove('drag');
+    handleSelectedFiles(Array.from(e.dataTransfer.files || []));
+  });
+  $('uploadFileInput').addEventListener('change', (e) => {
+    handleSelectedFiles(Array.from(e.target.files || []));
+    e.target.value = '';
+  });
+
+  async function compressImageFile(file) {
+    let bitmap = null;
+    try {
+      bitmap = await createImageBitmap(file);
+    } catch (e) {
+      bitmap = await new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('File bukan gambar valid.')); };
+        img.src = url;
+      });
+    }
+
+    const srcW = bitmap.width;
+    const srcH = bitmap.height;
+    let orientasi = 'Persegi';
+    if (srcW > srcH * 1.05) orientasi = 'Landscape';
+    else if (srcH > srcW * 1.05) orientasi = 'Portrait';
+
+    function renderScaled(maxEdge, quality) {
+      const ratio = Math.min(1, maxEdge / Math.max(srcW, srcH));
+      const tw = Math.max(1, Math.round(srcW * ratio));
+      const th = Math.max(1, Math.round(srcH * ratio));
+      const canvas = document.createElement('canvas');
+      canvas.width = tw;
+      canvas.height = th;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(bitmap, 0, 0, tw, th);
+      return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    // Target Full <= 280 KB (agar 16.000 foto muat di ~5 GB Drive!)
+    let q = 0.80;
+    let fullDataUri = renderScaled(1600, q);
+    while (estimateBase64Bytes(fullDataUri) > 280 * 1024 && q > 0.54) {
+      q -= 0.08;
+      fullDataUri = renderScaled(1600, q);
+    }
+    const thumbDataUri = renderScaled(640, 0.72);
+    if (bitmap.close) bitmap.close();
+
+    return {
+      fullDataUri,
+      thumbDataUri,
+      orientasi,
+      origBytes: file.size,
+      fullBytes: estimateBase64Bytes(fullDataUri),
+      thumbBytes: estimateBase64Bytes(thumbDataUri)
+    };
+  }
+
+  function estimateBase64Bytes(dataUri) {
+    const idx = dataUri.indexOf(',');
+    const len = idx >= 0 ? dataUri.length - idx - 1 : dataUri.length;
+    return Math.round(len * 0.75);
+  }
+
+  async function handleSelectedFiles(files) {
+    const imgFiles = files.filter(f => f.type.startsWith('image/'));
+    if (!imgFiles.length) return toast('Pilih file gambar (JPG/PNG/WebP).', 'warn');
+    if (state.uploadQueue.length + imgFiles.length > 35) {
+      toast('Maksimal 35 foto per gelombang upload agar proses tetap cepat.', 'warn');
+    }
+    const batch = imgFiles.slice(0, Math.max(0, 35 - state.uploadQueue.length));
+    toast(`Mengompres ${batch.length} foto secara otomatis...`);
+    for (const f of batch) {
+      try {
+        const comp = await compressImageFile(f);
+        state.uploadQueue.push({
+          uid: Math.random().toString(36).slice(2),
+          origName: f.name,
+          status: 'ready',
+          err: '',
+          caption: '',
+          ...comp
+        });
+      } catch (e) {
+        toast(`Gagal membaca ${f.name}`, 'error');
+      }
+    }
+    renderUploadQueue();
+  }
+
+  function renderUploadQueue() {
+    if (!state.uploadQueue.length) {
+      $('uploadQueueList').innerHTML = '';
+      $('uploadCompressStats').classList.add('hidden');
+      return;
+    }
+    let origSum = 0, compSum = 0;
+    state.uploadQueue.forEach(item => { origSum += item.origBytes; compSum += item.fullBytes + item.thumbBytes; });
+    const pct = origSum > 0 ? Math.max(0, Math.round((1 - compSum / origSum) * 100)) : 0;
+    $('uploadCompressStats').classList.remove('hidden');
+    $('uploadCompressStats').innerHTML = `<b>${state.uploadQueue.length} foto siap unggah</b> &bull; Kompresi menghemat <b>${pct}%</b> ruang Drive (${formatMB(origSum/1024)} &rarr; ${formatMB(compSum/1024)})`;
+
+    $('uploadQueueList').innerHTML = state.uploadQueue.map(it => {
+      const badge = it.status === 'ok' ? '<span style="color:var(--emerald-400);">✓ Tersimpan</span>'
+        : it.status === 'err' ? `<span style="color:var(--rose-400);">✕ Gagal</span>`
+        : it.status === 'uploading' ? '<span style="color:var(--amber-400);">Mengunggah...</span>'
+        : `<span style="color:var(--text-dim);">${Math.round((it.fullBytes+it.thumbBytes)/1024)} KB • ${esc(it.orientasi)}</span>`;
+      return `
+        <div class="upload-item">
+          <img src="${it.thumbDataUri}" alt="">
+          <div class="upload-item-info">
+            <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">${esc(it.origName)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              ${badge}
+              ${it.status === 'ready' || it.status === 'err' ? `<button type="button" data-rm-up="${it.uid}" style="color:var(--rose-400);font-weight:700;">✕</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    $('uploadQueueList').querySelectorAll('[data-rm-up]').forEach(b => {
+      b.addEventListener('click', () => {
+        if (state.uploading) return;
+        state.uploadQueue = state.uploadQueue.filter(x => x.uid !== b.dataset.rmUp);
+        renderUploadQueue();
+      });
+    });
+  }
+
+  $('btnClearUploadQueue').addEventListener('click', () => {
+    if (state.uploading) return;
+    state.uploadQueue = [];
+    renderUploadQueue();
+  });
+
+  $('btnStartUpload').addEventListener('click', async () => {
+    if (state.uploading) return;
+    const pending = state.uploadQueue.filter(x => x.status !== 'ok');
+    if (state.uploadMode === 'new' && !$('upJudul').value.trim()) return toast('Judul kegiatan wajib diisi.', 'warn');
+    if (state.uploadMode === 'exist' && !$('upSelectAlbum').value) return toast('Pilih album tujuan terlebih dahulu.', 'warn');
+    if (pending.length === 0 && state.uploadMode === 'exist') return toast('Belum ada foto yang dipilih.', 'warn');
+
+    state.uploading = true;
+    $('btnStartUpload').disabled = true;
+    $('uploadProgressWrap').classList.remove('hidden');
+
+    try {
+      let targetAlbumId = $('upSelectAlbum').value;
+      if (state.uploadMode === 'new') {
+        $('uploadProgressText').textContent = 'Membuat folder privat & album kegiatan...';
+        const createRes = await apiPost('createAlbum', {
+          judul: $('upJudul').value.trim(),
+          tanggal: $('upTanggal').value,
+          kategori: $('upKategori').value,
+          lokasi: $('upLokasi').value.trim(),
+          tag: $('upTag').value.trim(),
+          youtubeUrl: $('upYoutube').value.trim(),
+          deskripsi: $('upDeskripsi').value.trim(),
+          siapWeb: $('upAlbumSiapWeb').checked
+        });
+        if (!createRes.ok) throw new Error(createRes.error || 'Gagal membuat album.');
+        targetAlbumId = createRes.album.idAlbum;
+        state.albums.unshift(createRes.album);
+        rebuildMaps();
+        // Pindah ke mode 'exist' agar bila ada retry tidak membuat album ganda!
+        state.uploadMode = 'exist';
+        $('upSelectAlbum').innerHTML = `<option value="${esc(targetAlbumId)}">${esc(createRes.album.judul)}</option>` + $('upSelectAlbum').innerHTML;
+        $('upSelectAlbum').value = targetAlbumId;
+        setUploadMode('exist');
+      }
+
+      const sorotanDefault = $('upBatchSorotan').checked;
+      const siapWebDefault = $('upBatchSiapWeb').checked;
+      let done = 0;
+      const total = pending.length;
+
+      for (let i = 0; i < pending.length; i++) {
+        const it = pending[i];
+        it.status = 'uploading';
+        renderUploadQueue();
+        $('uploadProgressText').textContent = `Mengunggah ${i + 1} / ${total} foto (${it.origName})...`;
+        $('uploadProgressBar').style.width = Math.round(((i) / Math.max(1, total)) * 100) + '%';
+
+        try {
+          const upRes = await apiPost('uploadFoto', {
+            idAlbum: targetAlbumId,
+            orientasi: it.orientasi,
+            caption: it.caption || '',
+            sorotan: sorotanDefault,
+            siapWeb: siapWebDefault,
+            fullDataUri: it.fullDataUri,
+            thumbDataUri: it.thumbDataUri
+          }, 60000);
+          if (!upRes.ok) throw new Error(upRes.error || 'Upload gagal.');
+          it.status = 'ok';
+          done++;
+          // Simpan ke state lokal & cache thumbnail supaya langsung tampil!
+          state.photos.push(upRes.foto);
+          state.photoMap.set(upRes.foto.id, upRes.foto);
+          state.thumbCache.set(upRes.foto.id, it.thumbDataUri);
+          const alb = state.albumMap.get(targetAlbumId);
+          if (alb) {
+            alb.jumlahFoto = (alb.jumlahFoto || 0) + 1;
+            if (!alb.coverIdFoto) alb.coverIdFoto = upRes.foto.id;
+          }
+        } catch (err) {
+          it.status = 'err';
+          it.err = err.message;
+        }
+        renderUploadQueue();
+      }
+
+      $('uploadProgressBar').style.width = '100%';
+      updateStatsUI();
+      populateFilterSelects();
+      renderCurrentTab();
+      if (!$('albumDetailModal').classList.contains('hidden') && state.currentAlbumId === targetAlbumId) {
+        renderAlbumDetailPhotos();
+      }
+
+      if (total === 0) {
+        $('uploadProgressText').textContent = 'Album berhasil dibuat.';
+        toast('Album baru berhasil dibuat!');
+        $('uploadModal').classList.add('hidden');
+      } else if (done === total) {
+        $('uploadProgressText').textContent = `Selesai! ${done} foto berhasil diamankan ke Drive privat.`;
+        toast(`Berhasil mengunggah ${done} foto!`);
+        $('upJudul').value = ''; $('upLokasi').value = ''; $('upTag').value = ''; $('upYoutube').value = ''; $('upDeskripsi').value = '';
+        state.uploadQueue = [];
+        renderUploadQueue();
+        setTimeout(() => $('uploadModal').classList.add('hidden'), 600);
+      } else {
+        $('uploadProgressText').textContent = `${done}/${total} berhasil. Klik "Mulai Upload" lagi untuk mengulang foto yang gagal.`;
+        toast(`${done}/${total} foto berhasil diunggah.`, 'warn');
+      }
+    } catch (err) {
+      toast(err.message, 'error');
+      $('uploadProgressText').textContent = 'Terjadi kendala: ' + err.message;
+    } finally {
+      state.uploading = false;
+      $('btnStartUpload').disabled = false;
+    }
+  });
+
+  // === SLIDESHOW & KIOSK MODE ===
+  $('btnLaunchSlideshowTop').addEventListener('click', () => openSlideshowLauncher());
+  $('btnSlideshowFromPhotos').addEventListener('click', () => openSlideshowLauncher('filtered'));
+
+  function openSlideshowLauncher(defaultSrc = '') {
+    const albumOpen = !$('albumDetailModal').classList.contains('hidden') && state.currentAlbumId;
+    $('ssOptAlbum').classList.toggle('hidden', !albumOpen);
+    if (defaultSrc) $('ssSource').value = defaultSrc;
+    else if (albumOpen) $('ssSource').value = 'album';
+    else $('ssSource').value = state.photos.some(p => p.s) ? 'sorotan' : 'all';
+    updateSlideshowCountPreview();
+    $('slideshowLaunchModal').classList.remove('hidden');
+  }
+
+  function resolveSlideshowList(src, orient) {
+    let base = [];
+    if (src === 'sorotan') base = state.photos.filter(p => p.s);
+    else if (src === 'siapweb') base = state.photos.filter(p => p.w || (state.albumMap.get(p.a)?.siapWeb));
+    else if (src === 'filtered') base = getFilteredPhotos();
+    else if (src === 'album' && state.currentAlbumId) base = state.photos.filter(p => p.a === state.currentAlbumId);
+    else base = state.photos.slice();
+    if (orient) base = base.filter(p => p.o === orient);
+    return base;
+  }
+
+  function updateSlideshowCountPreview() {
+    const list = resolveSlideshowList($('ssSource').value, $('ssOrient').value);
+    $('ssCountPreview').textContent = list.length
+      ? `${list.length} foto siap ditayangkan dalam layar penuh.`
+      : 'Belum ada foto yang cocok dengan pilihan sumber/orientasi ini.';
+    $('btnStartSlideshowNow').disabled = list.length === 0;
+  }
+  ['ssSource','ssOrient'].forEach(id => $(id).addEventListener('change', updateSlideshowCountPreview));
+
+  $('btnStartSlideshowNow').addEventListener('click', () => {
+    const src = $('ssSource').value;
+    const orient = $('ssOrient').value;
+    let list = resolveSlideshowList(src, orient);
+    if (!list.length) return;
+    if ($('ssOrder').value === 'shuffle') list = shuffleArray(list.slice());
+    const labelMap = { sorotan: 'Sorotan Sekolah', filtered: 'Hasil Filter', siapweb: 'Koleksi Siap Web', all: 'Semua Arsip', album: (state.albumMap.get(state.currentAlbumId)?.judul || 'Album Kegiatan') };
+    $('slideshowLaunchModal').classList.add('hidden');
+    startSlideshow(list, {
+      startIndex: 0,
+      speed: parseInt($('ssSpeed').value, 10),
+      shuffle: $('ssOrder').value === 'shuffle',
+      effect: $('ssEffect').value,
+      autoFullscreen: $('ssAutoFullscreen').checked,
+      kiosk: $('ssStartKiosk').checked,
+      label: labelMap[src] || 'Galeri Dokumentasi'
+    });
+  });
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function startSlideshow(list, opts = {}) {
+    if (!list.length) return toast('Tidak ada foto untuk slideshow.', 'warn');
+    state.ssList = list;
+    state.ssIndex = opts.startIndex || 0;
+    state.ssSpeed = opts.speed || 5000;
+    state.ssShuffle = !!opts.shuffle;
+    state.ssEffect = opts.effect || 'kenburns';
+    state.ssPlaying = true;
+    state.ssKiosk = !!opts.kiosk;
+
+    $('ssModeLabel').textContent = opts.label || 'Galeri Dokumentasi';
+    $('ssLiveSpeed').value = String(state.ssSpeed);
+    $('ssBtnShuffle').textContent = state.ssShuffle ? 'Acak' : 'Urut';
+    $('ssBtnEffect').textContent = state.ssEffect === 'kenburns' ? 'Ken Burns' : 'Fade';
+    $('ssBtnPlay').textContent = '❚❚ Jeda';
+
+    $('ssLayerA').className = 'ss-layer';
+    $('ssLayerB').className = 'ss-layer';
+    $('slideshowOverlay').classList.remove('hidden');
+    applyKioskUi();
+    showSsUiBriefly();
+
+    if (opts.autoFullscreen) {
+      const el = $('slideshowOverlay');
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    }
+
+    // Heartbeat keepAlive setiap 15 menit saat slideshow aktif di TV lobi
+    clearInterval(state.ssKeepAliveTimer);
+    state.ssKeepAliveTimer = setInterval(() => {
+      if (state.token) apiPost('keepAlive').catch(() => {});
+    }, 15 * 60 * 1000);
+
+    displaySlide(state.ssIndex);
+  }
+
+  function applyKioskUi() {
+    $('ssTopBar').classList.toggle('ss-ui-hidden', state.ssKiosk);
+    $('ssKioskUnlockBtn').classList.toggle('hidden', !state.ssKiosk);
+  }
+
+  function showSsUiBriefly() {
+    if (state.ssKiosk) return;
+    $('ssTopBar').classList.remove('ss-ui-hidden');
+    clearTimeout(state.ssUiTimer);
+    state.ssUiTimer = setTimeout(() => {
+      if (state.ssPlaying && !$('slideshowOverlay').classList.contains('hidden')) {
+        $('ssTopBar').classList.add('ss-ui-hidden');
+      }
+    }, 3600);
+  }
+
+  async function displaySlide(index) {
+    clearTimeout(state.ssTimer);
+    cancelAnimationFrame(state.ssAnimFrame);
+    $('ssProgressLine').style.width = '0%';
+
+    const p = state.ssList[index];
+    if (!p) return;
+    const alb = state.albumMap.get(p.a);
+    $('ssInfoTitle').textContent = alb ? alb.judul : p.n;
+    $('ssInfoMeta').innerHTML = alb
+      ? `<span>${esc(formatTglIndo(alb.tanggal))}</span><span>&bull;</span><span>${esc(alb.kategori)}</span>${alb.lokasi ? `<span>&bull; ${esc(alb.lokasi)}</span>` : ''}`
+      : '';
+    $('ssInfoCaption').textContent = p.c || (alb && alb.deskripsi ? alb.deskripsi.slice(0, 140) : '');
+    $('ssInfoCaption').classList.toggle('hidden', !$('ssInfoCaption').textContent);
+    $('ssCounter').textContent = `${index + 1} / ${state.ssList.length}`;
+
+    let dataUri = state.fullCache.get(p.id);
+    if (!dataUri) {
+      $('ssLoading').classList.remove('hidden');
+      try {
+        dataUri = await fetchFullPhoto(p.id);
+      } catch (e) {
+        dataUri = state.thumbCache.get(p.id) || '';
+      } finally {
+        $('ssLoading').classList.add('hidden');
+      }
+    }
+    if ($('slideshowOverlay').classList.contains('hidden') || state.ssIndex !== index) return;
+
+    if (dataUri) {
+      const nextLayer = state.ssLayerFlip ? $('ssLayerB') : $('ssLayerA');
+      const prevLayer = state.ssLayerFlip ? $('ssLayerA') : $('ssLayerB');
+      state.ssLayerFlip = !state.ssLayerFlip;
+
+      nextLayer.classList.remove('active', 'ken-burns');
+      nextLayer.src = dataUri;
+      // Paksa reflow agar animasi Ken Burns mulai mulus dari frame 0
+      void nextLayer.offsetWidth;
+      if (state.ssEffect === 'kenburns') {
+        nextLayer.style.animationDuration = Math.max(8, Math.round(state.ssSpeed / 1000) + 4) + 's';
+        nextLayer.classList.add('ken-burns');
+      }
+      nextLayer.classList.add('active');
+      prevLayer.classList.remove('active');
+      $('ssBackdrop').style.backgroundImage = `url("${dataUri}")`;
+    }
+
+    // Preload 2 foto berikutnya di latar belakang agar transisi mulus tanpa jeda
+    for (let k = 1; k <= 2; k++) {
+      const nxt = state.ssList[(index + k) % state.ssList.length];
+      if (nxt && !state.fullCache.has(nxt.id)) fetchFullPhoto(nxt.id).catch(() => {});
+    }
+
+    if (state.ssPlaying) {
+      state.ssStartedAt = performance.now();
+      const tick = (now) => {
+        if (!state.ssPlaying || $('slideshowOverlay').classList.contains('hidden')) return;
+        const pct = Math.min(100, ((now - state.ssStartedAt) / state.ssSpeed) * 100);
+        $('ssProgressLine').style.width = pct + '%';
+        if (pct < 100) state.ssAnimFrame = requestAnimationFrame(tick);
+      };
+      state.ssAnimFrame = requestAnimationFrame(tick);
+      state.ssTimer = setTimeout(() => {
+        if (!state.ssPlaying) return;
+        state.ssIndex = (state.ssIndex + 1) % state.ssList.length;
+        displaySlide(state.ssIndex);
+      }, state.ssSpeed);
+    }
+  }
+
+  function closeSlideshow(force = false) {
+    if (state.ssKiosk && !force) {
+      openKioskUnlock();
+      return;
+    }
+    clearTimeout(state.ssTimer);
+    clearTimeout(state.ssUiTimer);
+    clearInterval(state.ssKeepAliveTimer);
+    cancelAnimationFrame(state.ssAnimFrame);
+    state.ssPlaying = false;
+    state.ssKiosk = false;
+    $('slideshowOverlay').classList.add('hidden');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+
+  $('slideshowOverlay').addEventListener('mousemove', showSsUiBriefly);
+  $('slideshowOverlay').addEventListener('touchstart', showSsUiBriefly, { passive: true });
+  $('ssBtnPlay').addEventListener('click', () => {
+    state.ssPlaying = !state.ssPlaying;
+    $('ssBtnPlay').textContent = state.ssPlaying ? '❚❚ Jeda' : '▶ Putar';
+    if (state.ssPlaying) displaySlide(state.ssIndex);
+    else { clearTimeout(state.ssTimer); cancelAnimationFrame(state.ssAnimFrame); showSsUiBriefly(); }
+  });
+  $('ssBtnPrev').addEventListener('click', () => {
+    state.ssIndex = (state.ssIndex - 1 + state.ssList.length) % state.ssList.length;
+    displaySlide(state.ssIndex);
+  });
+  $('ssBtnNext').addEventListener('click', () => {
+    state.ssIndex = (state.ssIndex + 1) % state.ssList.length;
+    displaySlide(state.ssIndex);
+  });
+  $('ssLiveSpeed').addEventListener('change', (e) => {
+    state.ssSpeed = parseInt(e.target.value, 10);
+    if (state.ssPlaying) displaySlide(state.ssIndex);
+  });
+  $('ssBtnShuffle').addEventListener('click', () => {
+    state.ssShuffle = !state.ssShuffle;
+    $('ssBtnShuffle').textContent = state.ssShuffle ? 'Acak' : 'Urut';
+    if (state.ssShuffle) {
+      const cur = state.ssList[state.ssIndex];
+      const rest = shuffleArray(state.ssList.filter((_, i) => i !== state.ssIndex));
+      state.ssList = [cur, ...rest];
+      state.ssIndex = 0;
+      toast('Urutan slideshow diacak.');
+    }
+  });
+  $('ssBtnEffect').addEventListener('click', () => {
+    state.ssEffect = state.ssEffect === 'kenburns' ? 'fade' : 'kenburns';
+    $('ssBtnEffect').textContent = state.ssEffect === 'kenburns' ? 'Ken Burns' : 'Fade';
+    displaySlide(state.ssIndex);
+  });
+  $('ssBtnFullscreen').addEventListener('click', () => {
+    if (!document.fullscreenElement) $('slideshowOverlay').requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+  $('ssBtnKioskLock').addEventListener('click', () => {
+    state.ssKiosk = true;
+    applyKioskUi();
+    toast('Layar Kiosk dikunci. Masukkan PIN untuk membuka kunci.', 'warn');
+  });
+  $('ssBtnClose').addEventListener('click', () => closeSlideshow(false));
+  $('ssKioskUnlockBtn').addEventListener('click', openKioskUnlock);
+
+  function openKioskUnlock() {
+    $('kioskPinInput').value = '';
+    $('kioskPinErr').classList.add('hidden');
+    $('kioskUnlockModal').classList.remove('hidden');
+    setTimeout(() => $('kioskPinInput').focus(), 100);
+  }
+  $('btnSubmitKioskUnlock').addEventListener('click', async () => {
+    const pin = $('kioskPinInput').value.trim();
+    if (!pin) return;
+    $('btnSubmitKioskUnlock').disabled = true;
+    try {
+      const res = await apiPost('verifyKioskPin', { pin });
+      if (!res.ok) {
+        $('kioskPinErr').textContent = res.error || 'PIN tidak valid.';
+        $('kioskPinErr').classList.remove('hidden');
+        return;
+      }
+      state.ssKiosk = false;
+      $('kioskUnlockModal').classList.add('hidden');
+      applyKioskUi();
+      showSsUiBriefly();
+      toast('Kunci layar Kiosk dibuka.');
+    } catch (e) {
+      $('kioskPinErr').textContent = e.message;
+      $('kioskPinErr').classList.remove('hidden');
+    } finally { $('btnSubmitKioskUnlock').disabled = false; }
+  });
+
+  // Touch swipe support for Slideshow & Lightbox
+  function bindSwipe(el, onLeft, onRight) {
+    let sx = 0, sy = 0;
+    el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) onLeft(); else onRight();
+      }
+    }, { passive: true });
+  }
+  bindSwipe($('slideshowOverlay'), () => $('ssBtnNext').click(), () => $('ssBtnPrev').click());
+  bindSwipe($('lbStage'), () => $('lbNext').click(), () => $('lbPrev').click());
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (!$('slideshowOverlay').classList.contains('hidden')) {
+      if (!$('kioskUnlockModal').classList.contains('hidden')) {
+        if (e.key === 'Enter') $('btnSubmitKioskUnlock').click();
+        return;
+      }
+      if (e.key === 'Escape') { e.preventDefault(); closeSlideshow(false); }
+      else if (e.key === ' ') { e.preventDefault(); $('ssBtnPlay').click(); }
+      else if (e.key === 'ArrowRight') $('ssBtnNext').click();
+      else if (e.key === 'ArrowLeft') $('ssBtnPrev').click();
+      else if (e.key.toLowerCase() === 'f' && !state.ssKiosk) $('ssBtnFullscreen').click();
+    } else if (!$('lightboxModal').classList.contains('hidden')) {
+      if (document.activeElement === $('lbCaptionInput')) return;
+      if (e.key === 'Escape') $('lightboxModal').classList.add('hidden');
+      else if (e.key === 'ArrowRight') $('lbNext').click();
+      else if (e.key === 'ArrowLeft') $('lbPrev').click();
+    }
+  });
+
+  // === PANEL ADMIN ===
+  let currentAdminSubtab = 'users';
+  document.querySelectorAll('.admin-subtabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentAdminSubtab = btn.dataset.admintab;
+      document.querySelectorAll('.admin-subtabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      loadAdminPane(currentAdminSubtab);
+    });
+  });
+
+  function loadAdminPane(sub) {
+    $('adminUsersPane').classList.toggle('hidden', sub !== 'users');
+    $('adminTrashPane').classList.toggle('hidden', sub !== 'trash');
+    $('adminLogsPane').classList.toggle('hidden', sub !== 'logs');
+    $('adminExportPane').classList.toggle('hidden', sub !== 'export');
+    if (sub === 'users') fetchAdminUsers();
+    else if (sub === 'trash') fetchAdminTrash();
+    else if (sub === 'logs') fetchAdminLogs();
+  }
+
+  // Admin: Users
+  let adminUsersCache = [];
+  async function fetchAdminUsers() {
+    $('adminUsersBody').innerHTML = '<tr><td colspan="6" style="text-align:center;">Memuat...</td></tr>';
+    try {
+      const res = await apiPost('listUsers');
+      if (!res.ok) throw new Error(res.error);
+      adminUsersCache = res.users || [];
+      $('adminUsersBody').innerHTML = adminUsersCache.map(u => `
+        <tr>
+          <td><b>${esc(u.nama)}</b></td>
+          <td>${esc(u.jabatan || '-')}</td>
+          <td><span class="role-badge ${esc(u.role)}">${esc(u.role)}</span></td>
+          <td>${u.aktif ? '<span style="color:var(--emerald-400);font-weight:700;">Aktif</span>' : '<span style="color:var(--rose-400);">Nonaktif</span>'}</td>
+          <td style="font-size:0.76rem;color:var(--text-dim);">${esc(u.waktuBuat)}</td>
+          <td style="white-space:nowrap;">
+            <button class="mini-btn" data-edit-u="${esc(u.idUser)}">Edit / Reset PIN</button>
+            <button class="mini-btn" data-toggle-u="${esc(u.idUser)}">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+          </td>
+        </tr>`).join('');
+      $('adminUsersBody').querySelectorAll('[data-edit-u]').forEach(b => b.addEventListener('click', () => openUserModal(b.dataset.editU)));
+      $('adminUsersBody').querySelectorAll('[data-toggle-u]').forEach(b => b.addEventListener('click', async () => {
+        try {
+          const r = await apiPost('toggleUser', { idUser: b.dataset.toggleU });
+          if (!r.ok) throw new Error(r.error);
+          toast('Status akun diperbarui.');
+          fetchAdminUsers();
+        } catch (e) { toast(e.message, 'error'); }
+      }));
+    } catch (e) { toast(e.message, 'error'); }
+  }
+
+  $('btnAddUser').addEventListener('click', () => openUserModal(''));
+  function openUserModal(idUser) {
+    state.editingUserId = idUser;
+    const u = idUser ? adminUsersCache.find(x => x.idUser === idUser) : null;
+    $('userModalTitle').textContent = u ? 'Edit Petugas / Reset PIN' : 'Tambah Petugas Baru';
+    $('uNama').value = u ? u.nama : '';
+    $('uJabatan').value = u ? u.jabatan : '';
+    $('uRole').value = u ? u.role : 'PETUGAS';
+    $('uPin').value = '';
+    $('uPinLabel').textContent = u ? 'PIN Baru (kosongkan jika tidak ingin mengganti)' : 'PIN Akses (minimal 6 karakter/angka) *';
+    $('uAktif').checked = u ? u.aktif : true;
+    $('userModal').classList.remove('hidden');
+  }
+
+  $('btnSaveUser').addEventListener('click', async () => {
+    const payload = {
+      idUser: state.editingUserId || '',
+      nama: $('uNama').value.trim(),
+      jabatan: $('uJabatan').value.trim(),
+      role: $('uRole').value,
+      pin: $('uPin').value.trim(),
+      aktif: $('uAktif').checked
+    };
+    if (!payload.nama) return toast('Nama petugas wajib diisi.', 'warn');
+    if ((!payload.idUser || payload.pin) && payload.pin.length < 6) return toast('PIN minimal 6 karakter/angka.', 'warn');
+    $('btnSaveUser').disabled = true;
+    try {
+      const res = await apiPost('saveUser', payload);
+      if (!res.ok) throw new Error(res.error);
+      $('userModal').classList.add('hidden');
+      toast('Data petugas tersimpan.');
+      fetchAdminUsers();
+    } catch (e) { toast(e.message, 'error'); }
+    finally { $('btnSaveUser').disabled = false; }
+  });
+
+  // Admin: Trash
+  async function fetchAdminTrash() {
+    $('trashAlbumsBody').innerHTML = '<tr><td colspan="5" style="text-align:center;">Memuat...</td></tr>';
+    $('trashFotosBody').innerHTML = '<tr><td colspan="4" style="text-align:center;">Memuat...</td></tr>';
+    try {
+      const res = await apiPost('getTrash');
+      if (!res.ok) throw new Error(res.error);
+      const albs = res.albums || [];
+      const fots = res.fotos || [];
+      $('trashAlbumsBody').innerHTML = albs.length ? albs.map(a => `
+        <tr>
+          <td>${esc(formatTglIndo(a.tanggal))}</td>
+          <td><b>${esc(a.judul)}</b></td>
+          <td>${esc(a.kategori)}</td>
+          <td>${esc(a.diuploadOleh)}</td>
+          <td style="white-space:nowrap;">
+            <button class="mini-btn on-star" data-rest-type="album" data-rest-id="${esc(a.id)}">↺ Pulihkan</button>
+            <button class="mini-btn del" data-perm-type="album" data-perm-id="${esc(a.id)}">Hapus Permanen</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-dim);">Sampah album kosong.</td></tr>';
+
+      $('trashFotosBody').innerHTML = fots.length ? fots.map(f => `
+        <tr>
+          <td class="mono" style="font-size:0.78rem;">${esc(f.namaFile)}</td>
+          <td>${f.ukuranKB} KB</td>
+          <td>${esc(f.diuploadOleh)}</td>
+          <td style="white-space:nowrap;">
+            <button class="mini-btn on-star" data-rest-type="foto" data-rest-id="${esc(f.id)}">↺ Pulihkan</button>
+            <button class="mini-btn del" data-perm-type="foto" data-perm-id="${esc(f.id)}">Hapus Permanen</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">Sampah foto satuan kosong.</td></tr>';
+
+      document.querySelectorAll('[data-rest-id]').forEach(b => b.addEventListener('click', async () => {
+        try {
+          const r = await apiPost('restoreItem', { type: b.dataset.restType, id: b.dataset.restId });
+          if (!r.ok) throw new Error(r.error);
+          toast('Arsip berhasil dipulihkan!');
+          await fetchAdminTrash();
+          await loadBootstrap();
+        } catch (e) { toast(e.message, 'error'); }
+      }));
+      document.querySelectorAll('[data-perm-id]').forEach(b => b.addEventListener('click', async () => {
+        const ok = await confirmDialog('Hapus Permanen?', 'File terkait akan dipindahkan ke Sampah Google Drive dan ditandai Dihapus Permanen.', 'Hapus Permanen');
+        if (!ok) return;
+        try {
+          const r = await apiPost('permanentDelete', { type: b.dataset.permType, id: b.dataset.permId });
+          if (!r.ok) throw new Error(r.error);
+          toast('Item dihapus permanen.');
+          fetchAdminTrash();
+        } catch (e) { toast(e.message, 'error'); }
+      }));
+    } catch (e) { toast(e.message, 'error'); }
+  }
+
+  // Admin: Logs
+  async function fetchAdminLogs() {
+    $('adminLogsBody').innerHTML = '<tr><td colspan="4" style="text-align:center;">Memuat...</td></tr>';
+    try {
+      const res = await apiPost('getLogs', { limit: 300 });
+      if (!res.ok) throw new Error(res.error);
+      state.logsCache = res.logs || [];
+      renderLogsTable();
+    } catch (e) { toast(e.message, 'error'); }
+  }
+  function renderLogsTable() {
+    const q = $('logSearch').value.trim().toLowerCase();
+    const list = q ? state.logsCache.filter(l => (`${l.waktu} ${l.petugas} ${l.aksi} ${l.detail}`).toLowerCase().includes(q)) : state.logsCache;
+    $('adminLogsBody').innerHTML = list.length ? list.map(l => `
+      <tr>
+        <td class="mono" style="font-size:0.75rem;white-space:nowrap;">${esc(l.waktu)}</td>
+        <td><b>${esc(l.petugas)}</b></td>
+        <td><span class="tag-chip">${esc(l.aksi)}</span></td>
+        <td>${esc(l.detail)}</td>
+      </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">Tidak ada log cocok.</td></tr>';
+  }
+  $('logSearch').addEventListener('input', renderLogsTable);
+  $('btnReloadLogs').addEventListener('click', fetchAdminLogs);
+
+  // Admin: Export CSV (UTF-8 BOM untuk Excel) & JSON
+  function csvCell(v) {
+    let s = String(v === null || v === undefined ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  $('btnExportAlbumsCsv').addEventListener('click', async () => {
+    try {
+      const res = await apiPost('exportRekap');
+      if (!res.ok) throw new Error(res.error);
+      const header = ['ID_Album','Tanggal','Tahun_Pelajaran','Judul_Kegiatan','Kategori','Lokasi','Tag','Deskripsi','Youtube_URL','Jumlah_Foto','Diupload_Oleh','Siap_Web'];
+      const rows = (res.albums || []).map(a => [
+        a.idAlbum, a.tanggal, a.tahunPelajaran, a.judul, a.kategori, a.lokasi, a.tag, a.deskripsi, a.youtubeUrl, a.jumlahFoto, a.diuploadOleh, a.siapWeb ? 'YA' : 'TIDAK'
+      ].map(csvCell).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+      downloadBlob(csv, `Rekap_Album_Arsip_SMAN2Kampar_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+      toast('Rekap album CSV diunduh!');
+    } catch (e) { toast(e.message, 'error'); }
+  });
+
+  $('btnExportPhotosCsv').addEventListener('click', async () => {
+    try {
+      const res = await apiPost('exportRekap');
+      if (!res.ok) throw new Error(res.error);
+      const amap = new Map((res.albums || []).map(a => [a.idAlbum, a]));
+      const header = ['ID_Foto','ID_Album','Tanggal_Kegiatan','Judul_Kegiatan','Kategori','Nama_File_Rapi','Orientasi','Ukuran_KB','Sorotan_Slideshow','Siap_Web','Caption','Diupload_Oleh','Waktu_Upload'];
+      const rows = (res.photos || []).map(p => {
+        const al = amap.get(p.a) || {};
+        return [p.id, p.a, al.tanggal || '', al.judul || '', al.kategori || '', p.n, p.o, p.k, p.s ? 'YA' : 'TIDAK', p.w ? 'YA' : 'TIDAK', p.c, p.u, p.t].map(csvCell).join(',');
+      });
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+      downloadBlob(csv, `Rekap_Foto_Arsip_SMAN2Kampar_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+      toast('Rekap foto CSV diunduh!');
+    } catch (e) { toast(e.message, 'error'); }
+  });
+
+  $('btnExportJson').addEventListener('click', async () => {
+    try {
+      const res = await apiPost('exportRekap');
+      if (!res.ok) throw new Error(res.error);
+      downloadBlob(JSON.stringify(res, null, 2), `Backup_Indeks_Arsip_SMAN2Kampar_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+      toast('Cadangan JSON diunduh!');
+    } catch (e) { toast(e.message, 'error'); }
+  });
+
+  // === SERVER CONFIG MODAL ===
+  function openServerCfg() {
+    $('cfgGasUrl').value = getGasUrl();
+    $('cfgTestResult').classList.add('hidden');
+    $('serverCfgModal').classList.remove('hidden');
+  }
+  $('btnOpenServerCfg').addEventListener('click', openServerCfg);
+
+  $('btnTestServer').addEventListener('click', async () => {
+    const u = $('cfgGasUrl').value.trim();
+    if (!u || !/^https:\/\/script\.google\.com\//i.test(u)) {
+      $('cfgTestResult').textContent = 'URL harus diawali https://script.google.com/... dan diakhiri /exec';
+      $('cfgTestResult').classList.remove('hidden');
+      return;
+    }
+    $('cfgTestResult').textContent = 'Menghubungi server...';
+    $('cfgTestResult').classList.remove('hidden');
+    try {
+      const r = await fetch(u);
+      const j = await r.json();
+      if (j && j.ok) {
+        $('cfgTestResult').textContent = `Terhubung! (${j.service || 'Backend GAS aktif'} • Mode: ${j.mode || 'Privat'})`;
+      } else {
+        $('cfgTestResult').textContent = 'Server merespons tetapi status belum sesuai.';
+      }
+    } catch (e) {
+      $('cfgTestResult').textContent = 'Gagal terhubung. Pastikan deployment Web App diset "Anyone" dan URL berakhiran /exec.';
+    }
+  });
+
+  $('btnSaveServer').addEventListener('click', () => {
+    const u = $('cfgGasUrl').value.trim();
+    if (u && !/^https:\/\/script\.google\.com\//i.test(u)) return toast('URL Apps Script tidak valid.', 'warn');
+    localStorage.setItem(LS_URL_KEY, u);
+    $('serverCfgModal').classList.add('hidden');
+    $('setupBanner').classList.toggle('hidden', !!getGasUrl());
+    toast('URL Server disimpan.');
+  });
+
+  // === CLOSE MODALS ===
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.close === 'uploadModal' && state.uploading) return;
+      $(btn.dataset.close).classList.add('hidden');
+    });
+  });
+
+  // === INIT ===
+  if (state.token && getGasUrl()) {
+    try {
+      state.user = JSON.parse(sessionStorage.getItem(SS_USER_KEY) || 'null');
+    } catch (e) {}
+    if (state.user) {
+      resetIdleTimer();
+      enterApp();
+    } else {
+      showLogin('');
+    }
+  } else {
+    showLogin('');
+  }
+})();
+</script>
+</body>
+</html>
