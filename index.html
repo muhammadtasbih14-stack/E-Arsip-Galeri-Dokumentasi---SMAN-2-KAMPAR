@@ -217,6 +217,11 @@
     padding: 13px 44px;
     font-weight: 700;
   }
+  .pin-input-wrap input::placeholder {
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
   .pin-toggle {
     position: absolute;
     right: 10px;
@@ -244,7 +249,7 @@
     border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     font-size: 0.76rem;
     color: var(--text-dim);
   }
@@ -882,7 +887,7 @@
     </div>
 
     <div id="setupBanner" class="setup-banner hidden">
-      URL Server Backend belum diatur. Klik <b>Atur Server</b> di bawah untuk menempelkan alamat Web App Google Apps Script (<code>/exec</code>).
+      URL Server Backend belum diatur. Admin perlu mengisi properti <code>GAS_URL</code> di dalam file <code>config.js</code> sebelum aplikasi digunakan.
     </div>
 
     <form id="loginForm" autocomplete="off">
@@ -900,10 +905,6 @@
     <div id="loginError" class="login-error hidden"></div>
 
     <div class="login-footer">
-      <button type="button" id="btnOpenServerCfg" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Atur Server
-      </button>
       <button type="button" class="btn-theme-toggle" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:5px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span class="theme-lbl">Terang</span>
@@ -1099,6 +1100,7 @@
         <button class="tab-btn" data-admintab="trash">Sampah Arsip</button>
         <button class="tab-btn" data-admintab="logs">Log Aktivitas</button>
         <button class="tab-btn" data-admintab="export">Ekspor Rekap</button>
+        <button class="tab-btn" data-admintab="server">Server &amp; Sistem</button>
       </div>
 
       <!-- Admin: Users -->
@@ -1175,6 +1177,60 @@
               <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Arsip struktur indeks digital lengkap (tanpa file foto/Drive ID) untuk simpanan cadangan lokal komputer Tata Usaha per semester.</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="btnExportJson">Unduh Cadangan Indeks (.JSON)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Server & Sistem -->
+      <div id="adminServerPane" class="hidden">
+        <div class="form-grid">
+          <div class="stat-card" style="flex-direction:column;align-items:stretch;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:700;font-size:1rem;">Pengaturan URL Server Backend</div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">
+                  Khusus Admin. Tempelkan URL Web App Google Apps Script (berakhiran <span class="mono">/exec</span>) hasil deploy dari <span class="mono">GAS_Arsip.js</span>.
+                </p>
+              </div>
+              <span class="role-badge" id="srvSourceBadge">-</span>
+            </div>
+
+            <div class="info-note" style="word-break:break-all;line-height:1.55;">
+              <div><b>Status config.js:</b> <span id="srvConfigFileStatus">-</span></div>
+              <div><b>URL Aktif Saat Ini:</b> <span class="mono" id="srvActiveUrlText">-</span></div>
+            </div>
+
+            <div class="field">
+              <label for="cfgGasUrl">URL Web App GAS (<span class="mono">/exec</span>)</label>
+              <input id="cfgGasUrl" class="input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+            </div>
+
+            <div id="cfgTestResult" class="info-note hidden"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnTestServer">Tes Koneksi</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnResetServer">Reset ke config.js</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveServer">Simpan di Browser Ini</button>
+            </div>
+          </div>
+
+          <div class="stat-card" style="flex-direction:column;align-items:flex-start;gap:10px;">
+            <div style="font-weight:700;font-size:1rem;">Catatan Keamanan &amp; Sinkronisasi</div>
+            <div style="font-size:0.83rem;color:var(--text-muted);line-height:1.55;">
+              <p style="margin-bottom:8px;">
+                Tombol simpan di atas hanya menyimpan <b>override lokal di browser ini</b> (<span class="mono">localStorage</span>), cocok untuk menguji URL deployment baru sebelum dipublikasikan ke semua perangkat.
+              </p>
+              <p style="margin-bottom:10px;">
+                Untuk mengganti URL secara permanen bagi seluruh petugas &amp; TV lobi, ubah properti <span class="mono">GAS_URL</span> di file <span class="mono">config.js</span> lalu unggah ulang ke hosting.
+              </p>
+            </div>
+            <div class="info-note" style="width:100%;font-size:0.79rem;line-height:1.55;">
+              <b>Status Pengamanan Aktif:</b><br>
+              &bull; Drive 100% privat melalui proxy GAS (tanpa link publik)<br>
+              &bull; PIN disimpan sebagai hash SHA-256 bergaram di <span class="mono">Pengguna_PIN</span><br>
+              &bull; Auto-logout tidak aktif: <b id="srvIdleInfo">60 menit</b> (token dicabut di server)<br>
+              &bull; Pastikan <span class="mono">PIN_ADMIN_AWAL</span> di <span class="mono">GAS_Arsip.js</span> dikosongkan setelah setup awal selesai
+            </div>
           </div>
         </div>
       </div>
@@ -1472,30 +1528,6 @@
   </div>
 </div>
 
-<!-- ========== MODAL: SERVER CONFIG ========== -->
-<div id="serverCfgModal" class="modal-backdrop hidden">
-  <div class="modal narrow">
-    <div class="modal-header">
-      <h2>Pengaturan URL Server Backend</h2>
-      <button class="btn btn-ghost btn-icon" data-close="serverCfgModal">✕</button>
-    </div>
-    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
-      <p style="font-size:0.83rem;color:var(--text-muted);">
-        Tempelkan URL Web App Google Apps Script (berakhiran <span class="mono">/exec</span>) hasil deploy dari file <span class="mono">GAS_Arsip.js</span>. URL disimpan di browser ini.
-      </p>
-      <div class="field">
-        <label for="cfgGasUrl">URL Web App GAS</label>
-        <input id="cfgGasUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-      </div>
-      <div id="cfgTestResult" class="info-note hidden"></div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" id="btnTestServer">Tes Koneksi</button>
-      <button class="btn btn-primary" id="btnSaveServer">Simpan URL</button>
-    </div>
-  </div>
-</div>
-
 <!-- ========== MODAL: YOUTUBE PLAYER ========== -->
 <div id="ytModal" class="modal-backdrop hidden">
   <div class="modal">
@@ -1622,17 +1654,22 @@
 <!-- ========== TOAST ========== -->
 <div id="toastWrap"></div>
 
+<!-- Konfigurasi Eksternal (letakkan satu folder dengan file HTML ini) -->
+<script src="./config.js"></script>
 <script>
 (() => {
   'use strict';
 
   /**
-   * === KONFIGURASI UTAMA ===
+   * === KONFIGURASI UTAMA (DIBACA DARI config.js) ===
    * Setelah men-deploy GAS_Arsip.js sebagai Web App, tempelkan URL (.../exec)
-   * di konstanta DEFAULT_GAS_URL di bawah ini sebelum mengunggah ke GitHub Pages.
-   * Jika dikosongkan, Admin bisa mengisinya melalui tombol "Atur Server".
+   * pada properti GAS_URL di dalam file config.js (satu folder dengan HTML ini).
+   * Setelah login sebagai ADMIN, pengujian/override URL lokal tersedia di
+   * Panel Admin -> Server & Sistem.
    */
-  const DEFAULT_GAS_URL = '';
+  const HAS_CONFIG_FILE = !!(window.ARSIP_CONFIG && typeof window.ARSIP_CONFIG === 'object');
+  const EXT_CONFIG      = HAS_CONFIG_FILE ? window.ARSIP_CONFIG : {};
+  const CONFIG_GAS_URL  = String(EXT_CONFIG.GAS_URL || '').trim();
 
   const LS_URL_KEY   = 'sman2k_arsip_gas_url';
   const LS_THEME_KEY = 'sman2k_arsip_theme';
@@ -1644,7 +1681,9 @@
   const PHOTOS_PER_PAGE = 24;
   const THUMB_BATCH_SIZE = 6;
   const FULL_CACHE_LIMIT = 24;
-  const IDLE_LOGOUT_MS = 60 * 60 * 1000; // 60 menit
+  const _rawIdleMin = Number(EXT_CONFIG.IDLE_LOGOUT_MINUTES);
+  const IDLE_LOGOUT_MIN = Number.isFinite(_rawIdleMin) && _rawIdleMin >= 5 ? Math.round(_rawIdleMin) : 60;
+  const IDLE_LOGOUT_MS  = IDLE_LOGOUT_MIN * 60 * 1000;
 
   // === STATE APLIKASI ===
   const state = {
@@ -1702,8 +1741,49 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function getGasUrlInfo() {
+    const local = (localStorage.getItem(LS_URL_KEY) || '').trim();
+    const fallback = CONFIG_GAS_URL;
+    const active = local || fallback;
+    const source = local ? 'local' : (fallback ? 'config' : 'none');
+    return { active, local, fallback, source, hasConfigFile: HAS_CONFIG_FILE };
+  }
+
+  function updateSetupBanner() {
+    const banner = $('setupBanner');
+    if (!banner) return;
+    const info = getGasUrlInfo();
+    if (info.active) {
+      banner.classList.add('hidden');
+      return;
+    }
+    if (!info.hasConfigFile) {
+      banner.innerHTML = 'File <code>config.js</code> tidak ditemukan di folder yang sama atau gagal dimuat. Pastikan <code>config.js</code> diunggah satu folder dengan file HTML ini lalu isi properti <code>GAS_URL</code>.';
+    } else {
+      banner.innerHTML = 'URL Server Backend belum diatur. Admin perlu mengisi properti <code>GAS_URL</code> di dalam file <code>config.js</code> sebelum aplikasi digunakan.';
+    }
+    banner.classList.remove('hidden');
+  }
+
   function getGasUrl() {
-    return (DEFAULT_GAS_URL || localStorage.getItem(LS_URL_KEY) || '').trim();
+    return getGasUrlInfo().active;
+  }
+
+  function isValidGasUrl(u) {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[^/\s]+\/exec(\?.*)?$/i.test(String(u || '').trim());
+  }
+
+  function isAdmin() {
+    return !!(state.user && state.user.role === 'ADMIN');
+  }
+
+  function revokeTokenBestEffort(url, token) {
+    if (!url || !token) return;
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'logout', token })
+    }).catch(() => {});
   }
 
   function getClientKey() {
@@ -1827,6 +1907,9 @@
     state.thumbPendingSet.clear();
     sessionStorage.removeItem(SS_TOKEN_KEY);
     sessionStorage.removeItem(SS_USER_KEY);
+    if ($('cfgGasUrl')) $('cfgGasUrl').value = '';
+    if ($('srvActiveUrlText')) $('srvActiveUrlText').textContent = '-';
+    if ($('cfgTestResult')) $('cfgTestResult').classList.add('hidden');
     stopIdleTimer();
   }
 
@@ -1838,8 +1921,9 @@
         resetIdleTimer();
         return;
       }
+      revokeTokenBestEffort(getGasUrl(), state.token);
       clearSessionLocal();
-      showLogin('Sesi otomatis berakhir karena tidak ada aktivitas selama 60 menit.');
+      showLogin(`Sesi otomatis berakhir karena tidak ada aktivitas selama ${IDLE_LOGOUT_MIN} menit.`);
     }, IDLE_LOGOUT_MS);
   }
   function stopIdleTimer() { clearTimeout(state.idleTimer); }
@@ -1852,7 +1936,7 @@
     if (!$('slideshowOverlay').classList.contains('hidden')) closeSlideshow(true);
     $('appShell').classList.add('hidden');
     $('loginScreen').classList.remove('hidden');
-    $('setupBanner').classList.toggle('hidden', !!getGasUrl());
+    updateSetupBanner();
     $('pinInput').value = '';
     if (errMsg) {
       $('loginError').textContent = errMsg;
@@ -1871,7 +1955,13 @@
   $('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const url = getGasUrl();
-    if (!url) { openServerCfg(); return; }
+    if (!url) {
+      $('loginError').textContent = HAS_CONFIG_FILE
+        ? 'URL Server Backend belum dikonfigurasi. Hubungi Admin Arsip untuk mengisi GAS_URL pada file config.js.'
+        : 'File config.js tidak ditemukan atau gagal dimuat. Pastikan config.js berada satu folder dengan file HTML ini.';
+      $('loginError').classList.remove('hidden');
+      return;
+    }
     const pin = $('pinInput').value.trim();
     if (!pin) return;
 
@@ -1916,6 +2006,15 @@
     $('navUserRole').className = 'role-badge ' + role;
     $('btnOpenUploadTop').classList.toggle('hidden', role === 'VIEWER');
     $('tabBtnAdmin').classList.toggle('hidden', role !== 'ADMIN');
+    if (role !== 'ADMIN' && state.activeTab === 'admin') {
+      state.activeTab = 'albums';
+      currentAdminSubtab = 'users';
+      document.querySelectorAll('.tabs-bar .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'albums'));
+      $('filterPanel').classList.remove('hidden');
+      $('viewAlbums').classList.remove('hidden');
+      $('viewPhotos').classList.add('hidden');
+      $('viewAdmin').classList.add('hidden');
+    }
     await loadBootstrap();
   }
 
@@ -3222,9 +3321,11 @@
     $('adminTrashPane').classList.toggle('hidden', sub !== 'trash');
     $('adminLogsPane').classList.toggle('hidden', sub !== 'logs');
     $('adminExportPane').classList.toggle('hidden', sub !== 'export');
+    $('adminServerPane').classList.toggle('hidden', sub !== 'server');
     if (sub === 'users') fetchAdminUsers();
     else if (sub === 'trash') fetchAdminTrash();
     else if (sub === 'logs') fetchAdminLogs();
+    else if (sub === 'server') loadAdminServerPane();
   }
 
   // Admin: Users
@@ -3427,43 +3528,111 @@
     } catch (e) { toast(e.message, 'error'); }
   });
 
-  // === SERVER CONFIG MODAL ===
-  function openServerCfg() {
-    $('cfgGasUrl').value = getGasUrl();
+  // === PENGATURAN SERVER & SISTEM (KHUSUS ADMIN) ===
+  function loadAdminServerPane() {
+    if (!isAdmin()) return;
+    const info = getGasUrlInfo();
+    $('cfgGasUrl').value = info.active;
+    $('srvActiveUrlText').textContent = info.active || 'Belum diatur';
+    $('srvConfigFileStatus').textContent = info.hasConfigFile
+      ? (info.fallback ? 'Terbaca (GAS_URL terisi)' : 'Terbaca (GAS_URL masih kosong)')
+      : 'Tidak ditemukan / gagal dimuat';
+    $('srvIdleInfo').textContent = `${IDLE_LOGOUT_MIN} menit`;
+    const badge = $('srvSourceBadge');
+    if (info.source === 'local') {
+      badge.textContent = 'OVERRIDE LOKAL';
+      badge.className = 'role-badge ADMIN';
+    } else if (info.source === 'config') {
+      badge.textContent = 'CONFIG.JS';
+      badge.className = 'role-badge';
+    } else {
+      badge.textContent = 'BELUM DIATUR';
+      badge.className = 'role-badge VIEWER';
+    }
+    $('btnResetServer').disabled = !info.local;
     $('cfgTestResult').classList.add('hidden');
-    $('serverCfgModal').classList.remove('hidden');
   }
-  $('btnOpenServerCfg').addEventListener('click', openServerCfg);
 
   $('btnTestServer').addEventListener('click', async () => {
+    if (!isAdmin()) return toast('Akses khusus Admin.', 'error');
     const u = $('cfgGasUrl').value.trim();
-    if (!u || !/^https:\/\/script\.google\.com\//i.test(u)) {
-      $('cfgTestResult').textContent = 'URL harus diawali https://script.google.com/... dan diakhiri /exec';
-      $('cfgTestResult').classList.remove('hidden');
+    const out = $('cfgTestResult');
+    out.classList.remove('hidden');
+    if (!isValidGasUrl(u)) {
+      out.textContent = 'URL tidak valid. Harus format Web App Google Apps Script: https://script.google.com/macros/s/.../exec';
       return;
     }
-    $('cfgTestResult').textContent = 'Menghubungi server...';
-    $('cfgTestResult').classList.remove('hidden');
+    $('btnTestServer').disabled = true;
+    out.textContent = 'Menghubungi server...';
     try {
       const r = await fetch(u);
       const j = await r.json();
       if (j && j.ok) {
-        $('cfgTestResult').textContent = `Terhubung! (${j.service || 'Backend GAS aktif'} • Mode: ${j.mode || 'Privat'})`;
+        const label = j.service || 'Backend GAS aktif';
+        const mode = j.mode || 'Privat';
+        out.textContent = `Terhubung! (${label} • Mode: ${mode})`;
       } else {
-        $('cfgTestResult').textContent = 'Server merespons tetapi status belum sesuai.';
+        out.textContent = 'Server merespons tetapi status belum sesuai.';
       }
     } catch (e) {
-      $('cfgTestResult').textContent = 'Gagal terhubung. Pastikan deployment Web App diset "Anyone" dan URL berakhiran /exec.';
+      out.textContent = 'Gagal terhubung. Pastikan deployment Web App diset "Anyone" dan URL berakhiran /exec.';
+    } finally {
+      $('btnTestServer').disabled = false;
     }
   });
 
-  $('btnSaveServer').addEventListener('click', () => {
+  $('btnSaveServer').addEventListener('click', async () => {
+    if (!isAdmin()) return toast('Akses khusus Admin.', 'error');
     const u = $('cfgGasUrl').value.trim();
-    if (u && !/^https:\/\/script\.google\.com\//i.test(u)) return toast('URL Apps Script tidak valid.', 'warn');
+    if (!isValidGasUrl(u)) {
+      return toast('Masukkan URL Web App GAS yang valid dan berakhiran /exec.', 'warn');
+    }
+    const oldUrl = getGasUrl();
+    const oldToken = state.token;
+    const changed = u !== oldUrl;
+    if (changed && oldUrl) {
+      const ok = await confirmDialog(
+        'Ganti URL Server di Browser Ini?',
+        'Perubahan hanya berlaku pada browser perangkat ini (localStorage). Karena URL berubah, Anda akan keluar otomatis dan perlu login ulang di server baru.',
+        'Simpan & Login Ulang'
+      );
+      if (!ok) return;
+    }
     localStorage.setItem(LS_URL_KEY, u);
-    $('serverCfgModal').classList.add('hidden');
-    $('setupBanner').classList.toggle('hidden', !!getGasUrl());
-    toast('URL Server disimpan.');
+    updateSetupBanner();
+    if (changed && oldUrl) {
+      revokeTokenBestEffort(oldUrl, oldToken);
+      clearSessionLocal();
+      showLogin('URL server diperbarui di browser ini. Silakan login kembali.');
+      toast('URL server disimpan. Silakan login kembali.');
+    } else {
+      loadAdminServerPane();
+      toast('URL server disimpan di browser ini.');
+    }
+  });
+
+  $('btnResetServer').addEventListener('click', async () => {
+    if (!isAdmin()) return toast('Akses khusus Admin.', 'error');
+    const info = getGasUrlInfo();
+    if (!info.local) return;
+    const msg = info.fallback
+      ? 'Override URL lokal di browser ini akan dihapus dan aplikasi kembali memakai GAS_URL dari file config.js. Lanjutkan?'
+      : 'GAS_URL di config.js masih kosong atau config.js belum terbaca! Menghapus override lokal akan membuat aplikasi tidak bisa terhubung sampai GAS_URL diisi. Tetap hapus?';
+    const ok = await confirmDialog('Reset ke config.js?', msg, 'Reset URL');
+    if (!ok) return;
+    const oldUrl = info.active;
+    const oldToken = state.token;
+    localStorage.removeItem(LS_URL_KEY);
+    const nextUrl = getGasUrl();
+    if (nextUrl !== oldUrl) {
+      revokeTokenBestEffort(oldUrl, oldToken);
+      clearSessionLocal();
+      showLogin(nextUrl ? 'URL dikembalikan ke config.js. Silakan login kembali.' : 'Override lokal dihapus. Isi GAS_URL di file config.js.');
+      toast('Override URL lokal dihapus.');
+    } else {
+      loadAdminServerPane();
+      toast('Override URL lokal dihapus.');
+    }
   });
 
   // === CLOSE MODALS ===
