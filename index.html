@@ -760,6 +760,41 @@
     0% { transform: scale(1.0) translate(0, 0); }
     100% { transform: scale(1.08) translate(-0.8%, -0.6%); }
   }
+
+  /* Efek Tambahan Slideshow */
+  .ss-layer.eff-zoomout.active {
+    animation: ssZoomOut 12s ease-in-out forwards;
+  }
+  @keyframes ssZoomOut {
+    0% { transform: scale(1.1) translate(0.6%, 0.4%); }
+    100% { transform: scale(1.0) translate(0, 0); }
+  }
+
+  .ss-layer.eff-slide.active {
+    animation: ssSlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes ssSlideIn {
+    0% { transform: translateX(6%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  .ss-layer.eff-blurfade.active {
+    animation: ssBlurFade 1.1s ease-out forwards;
+  }
+  @keyframes ssBlurFade {
+    0% { filter: blur(14px); transform: scale(1.03); opacity: 0; }
+    100% { filter: blur(0); transform: scale(1); opacity: 1; }
+  }
+
+  .ss-layer.eff-flip.active {
+    animation: ssFlipIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: center;
+  }
+  @keyframes ssFlipIn {
+    0% { transform: perspective(1200px) rotateY(-12deg) scale(0.95); opacity: 0; }
+    100% { transform: perspective(1200px) rotateY(0deg) scale(1); opacity: 1; }
+  }
+
   .ss-top-bar, .ss-caption-bar {
     position: absolute; left: 0; right: 0;
     padding: 18px 26px;
@@ -1466,7 +1501,12 @@
         <div class="field">
           <label for="ssEffect">Efek Transisi</label>
           <select id="ssEffect" class="select">
-            <option value="kenburns">Ken Burns (Zoom Halus)</option>
+            <option value="kenburns">Ken Burns (Zoom In)</option>
+            <option value="zoomout">Zoom Out Halus</option>
+            <option value="slide">Geser (Slide)</option>
+            <option value="blurfade">Blur Fade (Sinematik)</option>
+            <option value="flip">3D Flip Halus</option>
+            <option value="random">Acak (Campur Efek)</option>
             <option value="fade">Crossfade Saja</option>
           </select>
         </div>
@@ -1631,7 +1671,15 @@
         <option value="12000">12 dtk</option>
       </select>
       <button class="ss-ctrl-btn" id="ssBtnShuffle">Urut</button>
-      <button class="ss-ctrl-btn" id="ssBtnEffect">Ken Burns</button>
+      <select class="ss-ctrl-btn" id="ssLiveEffect" aria-label="Efek transisi slideshow">
+        <option value="kenburns">Ken Burns</option>
+        <option value="zoomout">Zoom Out</option>
+        <option value="slide">Geser</option>
+        <option value="blurfade">Blur Fade</option>
+        <option value="flip">3D Flip</option>
+        <option value="random">Acak</option>
+        <option value="fade">Fade</option>
+      </select>
       <button class="ss-ctrl-btn" id="ssBtnFullscreen">⛶ Fullscreen</button>
       <button class="ss-ctrl-btn" id="ssBtnKioskLock">🔒 Kunci Kiosk</button>
       <button class="ss-ctrl-btn" id="ssBtnClose" style="background:rgba(159,18,57,0.75);border-color:rgba(251,113,133,0.45);">✕ Tutup</button>
@@ -3071,7 +3119,7 @@
     $('ssModeLabel').textContent = opts.label || 'Galeri Dokumentasi';
     $('ssLiveSpeed').value = String(state.ssSpeed);
     $('ssBtnShuffle').textContent = state.ssShuffle ? 'Acak' : 'Urut';
-    $('ssBtnEffect').textContent = state.ssEffect === 'kenburns' ? 'Ken Burns' : 'Fade';
+    $('ssLiveEffect').value = state.ssEffect;
     $('ssBtnPlay').textContent = '❚❚ Jeda';
 
     $('ssLayerA').className = 'ss-layer';
@@ -3144,13 +3192,32 @@
       const prevLayer = state.ssLayerFlip ? $('ssLayerA') : $('ssLayerB');
       state.ssLayerFlip = !state.ssLayerFlip;
 
-      nextLayer.classList.remove('active', 'ken-burns');
+      const allEffClasses = ['active', 'ken-burns', 'eff-zoomout', 'eff-slide', 'eff-blurfade', 'eff-flip'];
+      nextLayer.classList.remove(...allEffClasses);
       nextLayer.src = dataUri;
-      // Paksa reflow agar animasi Ken Burns mulai mulus dari frame 0
+      // Paksa reflow agar animasi dimulai mulus dari frame 0
       void nextLayer.offsetWidth;
-      if (state.ssEffect === 'kenburns') {
+
+      const effectPool = ['kenburns', 'zoomout', 'slide', 'blurfade', 'flip', 'fade'];
+      const chosenEff = state.ssEffect === 'random'
+        ? effectPool[Math.floor(Math.random() * effectPool.length)]
+        : state.ssEffect;
+
+      if (chosenEff === 'kenburns') {
         nextLayer.style.animationDuration = Math.max(8, Math.round(state.ssSpeed / 1000) + 4) + 's';
         nextLayer.classList.add('ken-burns');
+      } else if (chosenEff === 'zoomout') {
+        nextLayer.style.animationDuration = Math.max(8, Math.round(state.ssSpeed / 1000) + 4) + 's';
+        nextLayer.classList.add('eff-zoomout');
+      } else if (chosenEff === 'slide') {
+        nextLayer.style.animationDuration = '0.9s';
+        nextLayer.classList.add('eff-slide');
+      } else if (chosenEff === 'blurfade') {
+        nextLayer.style.animationDuration = '1.1s';
+        nextLayer.classList.add('eff-blurfade');
+      } else if (chosenEff === 'flip') {
+        nextLayer.style.animationDuration = '0.95s';
+        nextLayer.classList.add('eff-flip');
       }
       nextLayer.classList.add('active');
       prevLayer.classList.remove('active');
@@ -3226,9 +3293,8 @@
       toast('Urutan slideshow diacak.');
     }
   });
-  $('ssBtnEffect').addEventListener('click', () => {
-    state.ssEffect = state.ssEffect === 'kenburns' ? 'fade' : 'kenburns';
-    $('ssBtnEffect').textContent = state.ssEffect === 'kenburns' ? 'Ken Burns' : 'Fade';
+  $('ssLiveEffect').addEventListener('change', (e) => {
+    state.ssEffect = e.target.value;
     displaySlide(state.ssIndex);
   });
   $('ssBtnFullscreen').addEventListener('click', () => {
